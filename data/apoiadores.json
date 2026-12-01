@@ -1,21 +1,25 @@
 {
   "_instrucoes": [
     "Edite SOMENTE este arquivo para atualizar as organizações exibidas no site (página Instituidores e, nas próximas etapas, a home e a página Parcerias).",
-    "categoria: use \"instituidor\" (organizações que tornaram possível o surgimento da Fundação) ou \"apoiador\" (as que vieram depois).",
+    "categoria: use \"instituidor\" (organizações que tornaram possível o surgimento da Fundação) ou \"doador\" (as que contribuem com a Fundação).",
     "logo: coloque a imagem em assets/img/parceiros/ (quadrada, de preferência 512 x 512 px, formato webp) e informe o caminho aqui.",
     "link: endereço do site da organização, começando com https://",
     "A ordem dos itens neste arquivo é a ordem em que aparecem na página.",
     "Mantenha o JSON válido: aspas duplas e vírgula entre os itens, sem vírgula depois do último."
   ],
-  "atualizadoEm": "2026-11-21",
+  "atualizadoEm": "2026-11-24",
   "categorias": {
     "instituidor": {
       "titulo": "Instituidores",
       "descricao": "Organizações que tornaram possível o surgimento da Fundação Fênix193."
     },
-    "apoiador": {
-      "titulo": "Apoiadores",
-      "descricao": "Organizações que passaram a apoiar a Fundação depois de sua criação."
+    "doador": {
+      "titulo": "Doadores",
+      "descricao": "Organizações que contribuem com a Fundação."
+    },
+    "parceiro": {
+      "titulo": "Parceiros",
+      "descricao": "Organizações que firmam parceria com a Fundação."
     }
   },
   "itens": [
@@ -33,13 +37,13 @@
     },
     {
       "nome": "Shopping Jardins",
-      "categoria": "apoiador",
+      "categoria": "doador",
       "logo": "/assets/img/parceiros/logoSHOPJARDINS.webp",
       "link": "https://shoppingjardins.com.br/"
     },
     {
       "nome": "Universidade Tiradentes",
-      "categoria": "apoiador",
+      "categoria": "doador",
       "logo": "/assets/img/parceiros/logoUNIT.webp",
       "link": "https://www.unit.br/"
     }

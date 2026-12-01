@@ -457,7 +457,7 @@ document.addEventListener('keydown', (e) => {
             const snap = await getDocs(q);
 
             if (snap.empty) {
-                track.innerHTML = `<p style="padding:12px 20px;color:var(--text-muted);">Em breve, novos apoiadores.</p>`;
+                track.innerHTML = `<p style="padding:12px 20px;color:var(--text-muted);">Em breve, novos doadores.</p>`;
                 return;
             }
 

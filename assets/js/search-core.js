@@ -224,11 +224,11 @@ export const STATIC_INDEX = [
     },
     {
         title: 'Instituidores',
-        sub: 'Organizações instituidoras e apoiadoras',
+        sub: 'Organizações instituidoras e doadoras',
         category: 'Página',
         icon: 'fa-building-columns',
         link: '/pages/institucional/instituidores',
-        keywords: 'instituidores apoiadores fundadores organizações instituto luciano barreto júnior ilbj rede primavera shopping jardins universidade tiradentes unit'
+        keywords: 'instituidores doadores fundadores organizações instituto luciano barreto júnior ilbj rede primavera shopping jardins universidade tiradentes unit'
     }
 ];
 
@@ -464,7 +464,7 @@ async function doLoadCache() {
             return {
                 id: d.id,
                 title: data.nome || '',
-                sub: 'Apoiador & Parceiro',
+                sub: 'Doador & Parceiro',
                 category: 'Atuação',
                 icon: 'fa-handshake',
                 link: '/pages/atuacao/parcerias',
