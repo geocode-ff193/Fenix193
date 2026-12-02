@@ -3462,14 +3462,21 @@ RESPONSIVIDADE
 .about-commit blockquote { max-width: 900px; margin: 0 auto 44px; text-align: center; font-family: var(--font-display);
     font-size: clamp(1.5rem, 3.2vw, 2.5rem); font-weight: 700; line-height: 1.3; }
 .about-commit blockquote i { display: block; margin-bottom: 14px; font-size: 2.2rem; color: var(--amber); }
-.about-mosaic { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; }
-.about-mosaic li { overflow: hidden; aspect-ratio: 1 / 1; background: rgba(255, 255, 255, .1); border-radius: var(--radius); }
+.about-mosaic { display: flex; gap: 14px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.about-mosaic::-webkit-scrollbar { display: none; }
+.about-mosaic li { flex: 0 0 calc((100% - 42px) / 4); scroll-snap-align: start; overflow: hidden; aspect-ratio: 1 / 1; background: rgba(255, 255, 255, .1); border-radius: var(--radius); }
 .about-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
 .about-mosaic li:hover img { transform: scale(1.06); }
 .about-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+.about-carousel { position: relative; }
+.about-carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--white); color: var(--navy); box-shadow: var(--shadow-md); cursor: pointer; }
+.about-carousel-btn.prev { left: 10px; }
+.about-carousel-btn.next { right: 10px; }
+.about-carousel-btn:hover { background: var(--amber); }
 @media (max-width: 900px) {
     .about-intro { grid-template-columns: 1fr; }
     .about-mosaic { grid-template-columns: repeat(2, 1fr); }
+    .about-mosaic li { flex-basis: calc((100% - 14px) / 2); }
 }
 @media (prefers-reduced-motion: reduce) {
     .about-pillar, .about-mosaic img { transition: none; }
