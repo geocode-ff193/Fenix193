@@ -1,6 +1,6 @@
 {
   "_instrucoes": [
-    "Edite SOMENTE este arquivo para atualizar a página Imprensa (/pages/contato/imprensa). Não é preciso mexer no HTML.",
+    "Edite SOMENTE este arquivo para atualizar a página Imprensa.",
     "contato: quem atende a imprensa. Deixe 'nome' vazio para mostrar apenas o setor. 'whatsapp' leva só números, com o 55 na frente.",
     "sobre: parágrafo institucional que os jornalistas podem copiar.",
     "logos: coloque o arquivo em assets/img/logos/ e liste aqui. 'arquivo' é o que a pessoa baixa; 'previa' é uma imagem leve para a vitrine.",
@@ -35,6 +35,32 @@
       "fundo": "branco"
     }
   ],
-  "fotos": [],
-  "notas": []
+  "fotos": [
+    {
+      "arquivo": "/assets/img/logos/loremipsum.jpeg",
+      "previa": "/assets/img/logos/loremipsum.jpeg",
+      "legenda": "LOREM IPSUM",
+      "credito": "Foto: LOREM IPSUM"
+    },
+    {
+      "arquivo": "/assets/img/logos/loremipsum.jpeg",
+      "previa": "/assets/img/logos/loremipsum.jpeg",
+      "legenda": "LOREM IPSUM",
+      "credito": "Foto: LOREM IPSUM"
+    }
+  ],
+  "notas": [
+    {
+      "titulo": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+      "data": "2026-12-02",
+      "resumo": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
+      "link": "#"
+    },
+    {
+      "titulo": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
+      "data": "2026-12-02",
+      "resumo": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
+      "link": "#"
+    }
+  ]
 }

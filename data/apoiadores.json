@@ -1,6 +1,6 @@
 {
   "_instrucoes": [
-    "Edite SOMENTE este arquivo para atualizar as organizações exibidas no site (página Instituidores e, nas próximas etapas, a home e a página Parcerias).",
+    "Edite SOMENTE este arquivo para atualizar as organizações exibidas no site.",
     "categoria: use \"instituidor\" ou \"doador\".",
     "logo: coloque a imagem em assets/img/parceiros/ (quadrada, de preferência 512 x 512 px, formato webp) e informe o caminho aqui.",
     "link: endereço do site da organização, começando com https://",
