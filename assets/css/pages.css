@@ -3453,7 +3453,7 @@ RESPONSIVIDADE
 .about-pillar { overflow: hidden; background: var(--white); border: 1px solid rgba(0, 0, 0, .07); border-radius: var(--radius-lg);
     box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition); }
 .about-pillar:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.about-pillar img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.about-pillar img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
 .about-pillar-body { padding: 20px 22px 24px; }
 .about-pillar h3 { margin: 0 0 8px; font-size: 1.35rem; color: var(--navy); }
 .about-pillar p { margin: 0; font-size: .98rem; line-height: 1.65; color: var(--text-muted); }
