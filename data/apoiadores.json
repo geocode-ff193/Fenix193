@@ -1,13 +1,13 @@
 {
   "_instrucoes": [
     "Edite SOMENTE este arquivo para atualizar as organizações exibidas no site (página Instituidores e, nas próximas etapas, a home e a página Parcerias).",
-    "categoria: use \"instituidor\" (organizações que tornaram possível o surgimento da Fundação) ou \"doador\" (as que contribuem com a Fundação).",
+    "categoria: use \"instituidor\" ou \"doador\".",
     "logo: coloque a imagem em assets/img/parceiros/ (quadrada, de preferência 512 x 512 px, formato webp) e informe o caminho aqui.",
     "link: endereço do site da organização, começando com https://",
     "A ordem dos itens neste arquivo é a ordem em que aparecem na página.",
     "Mantenha o JSON válido: aspas duplas e vírgula entre os itens, sem vírgula depois do último."
   ],
-  "atualizadoEm": "2026-11-24",
+  "atualizadoEm": "2026-12-02",
   "categorias": {
     "instituidor": {
       "titulo": "Instituidores",
