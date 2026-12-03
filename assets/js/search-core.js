@@ -355,16 +355,28 @@ export function loadCache() {
     return cachePromise;
 }
 
+// Conteúdo editado em arquivos .json (pasta data/), entregue no mesmo formato que o código já usava (snap.docs[].data()).
+async function jsonSnap(url, mapItem, fallback) {
+    let itens = [];
+    try {
+        const r = await fetch(url, { cache: 'no-cache' });
+        if (r.ok) { const d = await r.json(); itens = (d.itens || []).filter(Boolean).map(mapItem).filter(Boolean); }
+    } catch (e) { /* segue com o plano B, se houver */ }
+    if (!itens.length && fallback) return fallback();
+    const docs = itens.map((x, n) => ({ id: 'json-' + n, data: () => x }));
+    return { docs, empty: !docs.length, size: docs.length, forEach: (cb) => docs.forEach(cb) };
+}
+
 async function doLoadCache() {
     try {
         const [newsSnap, docsSnap, projetosSnap, capacitacaoSnap, eventosSnap, timelineSnap, apoiadoresSnap, galeriaSnap] = await Promise.all([
             getDocs(query(collection(db, 'news'), orderBy('createdAt', 'desc'), limit(30))),
-            getDocs(query(collection(db, 'transparency_docs'), orderBy('createdAt', 'desc'))),
+            jsonSnap('/data/documentos.json', (i) => (i && i.nome && i.categoria && /^(https?:\/\/|\/)/.test(String(i.link || ''))) ? { nome: i.nome, categoria: i.categoria, link: i.link, createdAt: i.data ? new Date(i.data + 'T12:00:00') : null } : null, () => getDocs(query(collection(db, 'transparency_docs'), orderBy('createdAt', 'desc')))),
             getDocs(query(collection(db, 'projetos'), orderBy('createdAt', 'desc'))),
             getDocs(query(collection(db, 'capacitacao'), orderBy('createdAt', 'desc'))),
             getDocs(query(collection(db, 'eventos'), orderBy('createdAt', 'desc'))),
-            getDocs(query(collection(db, 'timeline'), orderBy('ano', 'asc'))),
-            getDocs(query(collection(db, 'apoiadores'), orderBy('createdAt', 'desc'))),
+            jsonSnap('/data/linha-do-tempo.json', (i) => (i && i.ano && i.titulo) ? { ano: i.ano, tag: i.tag || '', titulo: i.titulo, descricao: i.descricao || '' } : null),
+            jsonSnap('/data/apoiadores.json', (i) => (i && i.nome) ? { nome: i.nome, nomeCurto: i.nomeCurto || '', categoria: i.categoria } : null),
             getDocs(query(collection(db, 'galeria'), where('publicado', '==', true))),
         ]);
 
@@ -461,15 +473,16 @@ async function doLoadCache() {
 
         cache.apoiadores = apoiadoresSnap.docs.map(d => {
             const data = d.data();
+            const cat = data.categoria;
             return {
                 id: d.id,
                 title: data.nome || '',
-                sub: 'Doador & Parceiro',
+                sub: cat === 'instituidor' ? 'Instituidor' : (cat === 'parceiro' ? 'Parceiro' : 'Doador'),
                 category: 'Atuação',
-                icon: 'fa-handshake',
-                link: '/pages/atuacao/parcerias',
+                icon: cat === 'parceiro' ? 'fa-handshake' : 'fa-building-columns',
+                link: cat === 'parceiro' ? '/pages/atuacao/parcerias' : '/pages/institucional/instituidores',
                 body: '',
-                keywords: normalize(`${data.nome}`)
+                keywords: normalize(`${data.nome} ${data.nomeCurto || ''}`)
             };
         });
 

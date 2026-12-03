@@ -1,0 +1,110 @@
+{
+  "_instrucoes": [
+    "Edite SOMENTE este arquivo para atualizar a Linha do Tempo da página Nossa História. Não é preciso mexer no HTML.",
+    "Cada item tem: ano (ex.: \"2026\"), tag (rótulo curto, como o mês), titulo e descricao.",
+    "Os itens aparecem na ordem em que estão neste arquivo (cronológica, do mais antigo ao mais recente).",
+    "Em _pendentes ficam marcos ainda sem data. Quando a data sair, mova o item para dentro de \"itens\" (no lugar certo da ordem).",
+    "Mantenha o JSON válido: aspas duplas e vírgula entre os itens, sem vírgula depois do último."
+  ],
+  "atualizadoEm": "2026-12-02",
+  "itens": [
+    {
+      "ano": "2018",
+      "tag": "Origem",
+      "titulo": "Plano Estratégico do CBMSE",
+      "descricao": "O CBMSE lança o Plano Estratégico da Corporação com a demanda de criar uma Fundação de Apoio à Corporação, como estratégia de modernização da gestão administrativa e operacional, no eixo Gestão e Operações."
+    },
+    {
+      "ano": "2019",
+      "tag": "Primeira investida",
+      "titulo": "Primeiras tentativas de criação",
+      "descricao": "O Comandante Cel Mateus tentou uma primeira investida, convidando o Cel Josué e em seguida o Major Marcos Rocha para encabeçar o projeto de criação da fundação, mas ambos não puderam dar início ao projeto naquele momento."
+    },
+    {
+      "ano": "2024",
+      "tag": "Junho",
+      "titulo": "Início do processo de criação",
+      "descricao": "O Comandante Cel Fábio resolve iniciar o processo de criação da Fundação e convida os Coronéis Dias, Mateus e Henrique para encabeçar o projeto, os quais aceitam o desafio."
+    },
+    {
+      "ano": "2024",
+      "tag": "Julho",
+      "titulo": "Plano de Projeto",
+      "descricao": "Os Coronéis convidados apresentam um Plano de Projeto para a criação da Fundação."
+    },
+    {
+      "ano": "2024",
+      "tag": "Outubro",
+      "titulo": "Convocação dos três Coronéis",
+      "descricao": "Publicado no Diário Oficial do Estado, a convocação dos três Coronéis, por meio do Decreto nº 833 de 15 de outubro de 2025."
+    },
+    {
+      "ano": "2024",
+      "tag": "Outubro",
+      "titulo": "Logomarca aprovada",
+      "descricao": "O Sgt Fernandes apresentou a Logomarca da Fundação, que foi aprovada por unanimidade."
+    },
+    {
+      "ano": "2024",
+      "tag": "Novembro",
+      "titulo": "Primeiros nomes dos Conselhos",
+      "descricao": "Definidos os primeiros nomes para compor os Conselhos da Fundação."
+    },
+    {
+      "ano": "2024",
+      "tag": "Dezembro",
+      "titulo": "Busca por instituidores",
+      "descricao": "Início do processo de busca por instituidores da Fundação."
+    },
+    {
+      "ano": "2025",
+      "tag": "Janeiro",
+      "titulo": "Comissão de Criação da Fundação",
+      "descricao": "É publicada a Comissão de Criação da Fundação, no BGO nº 11/2025, com os seguintes membros: Cel QOBM Maria dos Santos de Oliveira Souza (Subcomandante-Geral do CBMSE); Cel QOBM R/R Gilfran Marceliocopete Santos Mateus; Cel QOBM R/R Luiz Henrique Melo dos Santos; Cel QOBM R/R Laudemy Vieira Dias; Cel QOBM Max Oliveira Meneses (Diretor Operacional do CBMSE); Ten Cel QOBM Patrícia Santos Soares da Cruz (Diretora-Adjunta de Gestão de Pessoal do CBMSE)."
+    },
+    {
+      "ano": "2025",
+      "tag": "Janeiro",
+      "titulo": "Primeira reunião com o MPSE",
+      "descricao": "É realizada uma primeira reunião com o MPSE para apresentar o interesse da Corporação em ter uma Fundação."
+    },
+    {
+      "ano": "2025",
+      "tag": "Agosto",
+      "titulo": "Primeira Assembleia de Criação",
+      "descricao": "Foi realizada a primeira de três Assembleias de Criação da Fundação."
+    },
+    {
+      "ano": "2026",
+      "tag": "Março",
+      "titulo": "Ato Autorizativo para a Escritura Pública",
+      "descricao": "O MPSE emite o Ato Autorizativo para fazer a Escritura Pública da Fundação."
+    },
+    {
+      "ano": "2026",
+      "tag": "8 de junho",
+      "titulo": "Escritura Pública",
+      "descricao": "A Fundação consegue sua Escritura Pública."
+    },
+    {
+      "ano": "2026",
+      "tag": "30 de junho",
+      "titulo": "Assembleia de Instalação",
+      "descricao": "É realizada a Assembleia de Instalação da Fundação, aprovando definitivamente os nomes dos membros dos Conselhos, Presidente de Honra e Planos iniciais."
+    }
+  ],
+  "_pendentes": [
+    {
+      "ano": "2026",
+      "tag": "(data a definir)",
+      "titulo": "CNPJ da Fundação",
+      "descricao": "Emissão do CNPJ da Fundação."
+    },
+    {
+      "ano": "2026",
+      "tag": "(data a definir)",
+      "titulo": "Ato Autorizativo de funcionamento",
+      "descricao": "O MPSE emite o Ato Autorizativo para funcionamento da Fundação."
+    }
+  ]
+}

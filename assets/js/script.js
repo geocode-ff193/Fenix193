@@ -433,6 +433,18 @@ document.addEventListener('keydown', (e) => {
     fetchHomeNews();
 })();
 
+// Conteúdo editado em arquivos .json (pasta data/), entregue no mesmo formato que o código já usava (snap.docs[].data()).
+async function jsonSnap(url, mapItem, fallback) {
+    let itens = [];
+    try {
+        const r = await fetch(url, { cache: 'no-cache' });
+        if (r.ok) { const d = await r.json(); itens = (d.itens || []).filter(Boolean).map(mapItem).filter(Boolean); }
+    } catch (e) { /* segue com o plano B, se houver */ }
+    if (!itens.length && fallback) return fallback();
+    const docs = itens.map((x, n) => ({ id: 'json-' + n, data: () => x }));
+    return { docs, empty: !docs.length, size: docs.length, forEach: (cb) => docs.forEach(cb) };
+}
+
 /* =============================================================
    7.5 APOIADORES & DOADORES (dinâmico — coleção "apoiadores")
        Instituidores permanecem fixos no HTML (não vêm do Firestore).
@@ -453,8 +465,7 @@ document.addEventListener('keydown', (e) => {
 
     async function fetchHomeApoiadores() {
         try {
-            const q = query(collection(db, 'apoiadores'), orderBy('createdAt', 'desc'));
-            const snap = await getDocs(q);
+            const snap = await jsonSnap('/data/apoiadores.json', (i) => (i && i.nome && i.logo && i.categoria === 'doador') ? { nome: i.nome, foto: i.logo, link: i.link || '' } : null);
 
             if (snap.empty) {
                 track.innerHTML = `<p style="padding:12px 20px;color:var(--text-muted);">Em breve, novos doadores.</p>`;

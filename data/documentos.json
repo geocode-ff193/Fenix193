@@ -1,0 +1,26 @@
+{
+  "_instrucoes": [
+    "Edite SOMENTE este arquivo para atualizar os documentos da página Transparência.",
+    "Cada item tem: nome, categoria (use exatamente um dos nomes de _categorias_validas), link (endereço do arquivo, começando com https:// ou /) e data (AAAA-MM-DD).",
+    "Os itens aparecem agrupados por categoria, na ordem deste arquivo.",
+    "ENQUANTO \"itens\" estiver vazio (ou sem nenhum link válido), a página continua mostrando os documentos do AkanniHUB. Preencha TODOS os documentos de uma vez antes de apagá-los do painel.",
+    "Mantenha o JSON válido: aspas duplas e vírgula entre os itens, sem vírgula depois do último."
+  ],
+  "_categorias_validas": [
+    "Prestação de Contas",
+    "Relatórios Institucionais",
+    "Estatuto Social",
+    "Certidões",
+    "Contratos",
+    "Editais",
+    "Atas"
+  ],
+  "_exemplo": {
+    "nome": "Estatuto Social",
+    "categoria": "Prestação de Contas",
+    "link": "https://drive.google.com/...",
+    "data": "2026-08-26"
+  },
+  "atualizadoEm": "2026-12-02",
+  "itens": []
+}
