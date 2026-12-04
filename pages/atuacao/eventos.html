@@ -1143,39 +1143,61 @@
             <p>👋 Precisa de ajuda? Posso te guiar pelo site!</p>
         </div>
         <button class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir assistente virtual">
-            <span class="chatbot-toggle-face"><img src="/assets/img/logos/luminia.webp" alt="" width="38" height="38"></span>
+            <span class="chatbot-toggle-face"><img src="/assets/img/logos/luminia.webp" alt="" width="38"
+                    height="38"></span>
             <span class="chatbot-toggle-close"><i class="fas fa-xmark"></i></span>
             <span class="chatbot-badge">1</span>
         </button>
         <div class="chatbot-box" id="chatbotBox">
-            <div class="chatbot-header">
-                <div class="chatbot-avatar">
-                    <img src="/assets/img/logos/luminia.webp" alt="LuminIA" width="44" height="44" loading="lazy">
+            <div class="phone-screen">
+                <div class="phone-statusbar" aria-hidden="true">
+                    <span id="phoneClock">12:00</span>
+                    <span class="phone-notch"></span>
+                    <span class="phone-status-icons">
+                        <i class="fas fa-signal"></i>
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-battery-full"></i>
+                    </span>
                 </div>
-                <div class="chatbot-info">
-                    <h4>LuminIA</h4>
-                    <p class="chatbot-status">
-                        <span class="status-dot"></span>Online
-                    </p>
-                </div>
-                <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="chatbot-body" id="chatbotBody">
-                <div class="chatbot-message bot-message">
-                    <div class="message-avatar">
-                        <img src="/assets/img/logos/luminia.webp" alt="Bot" width="36" height="36" loading="lazy">
+                <div class="chatbot-header">
+                    <button class="chatbot-minimize" id="chatbotMinimize" aria-label="Minimizar chat">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div class="chatbot-avatar">
+                        <img src="/assets/img/logos/luminia.webp" alt="LuminIA" width="44" height="44" loading="lazy">
                     </div>
-                    <div class="message-content">
-                        <p>Olá! 👋 Sou a LuminIA, sua guia pelo site da Fundação Fênix193. Posso tirar dúvidas,
-                            ajudar a resolver problemas e te levar direto pra onde você precisa. Por onde
-                            começamos?</p>
+                    <div class="chatbot-info">
+                        <h4>LuminIA</h4>
+                        <p class="chatbot-status">
+                            <span class="status-dot"></span>Online
+                        </p>
+                    </div>
+                    <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="chatbot-body" id="chatbotBody">
+                    <div class="chatbot-message bot-message">
+                        <div class="message-avatar">
+                            <img src="/assets/img/logos/luminia.webp" alt="Bot" width="36" height="36" loading="lazy">
+                        </div>
+                        <div class="message-content">
+                            <p>Olá! 👋 Sou a LuminIA, sua guia pelo site da Fundação Fênix193. Posso tirar dúvidas,
+                                ajudar a resolver problemas e te levar direto pra onde você precisa. Por onde
+                                começamos?</p>
+                            <span class="message-time" id="chatbotFirstTime"></span>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="chatbot-footer" id="chatbotFooter">
-                <div class="chatbot-options" id="chatbotOptions"></div>
+                <div class="chatbot-footer" id="chatbotFooter">
+                    <div class="chatbot-options" id="chatbotOptions"></div>
+                    <button class="chatbot-composer" id="chatbotComposer" aria-expanded="false"
+                        aria-controls="chatbotOptions">
+                        <span id="chatbotComposerLabel">Toque para escolher…</span>
+                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
+                    </button>
+                    <div class="phone-homebar" aria-hidden="true"></div>
+                </div>
             </div>
         </div>
     </div>
