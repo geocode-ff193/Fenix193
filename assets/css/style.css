@@ -2923,23 +2923,3 @@ html.intro-ativa body {
         transform: none;
     }
 }
-
-.intro-splash__pular {
-    position: absolute;
-    right: 1.25rem;
-    bottom: 1.25rem;
-    padding: .5rem 1.1rem;
-    font: 500 .95rem var(--font-body);
-    color: var(--text-muted);
-    background: transparent;
-    border: 1px solid var(--gray-light);
-    border-radius: var(--radius);
-    cursor: pointer;
-    transition: color var(--transition), border-color var(--transition);
-}
-
-.intro-splash__pular:hover,
-.intro-splash__pular:focus-visible {
-    color: var(--red);
-    border-color: var(--red);
-}
