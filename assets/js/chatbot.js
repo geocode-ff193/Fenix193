@@ -12,6 +12,11 @@ class Chatbot {
         this.badge = document.querySelector('.chatbot-badge');
         this.teaser = document.getElementById('chatbotTeaser');
         this.teaserDismiss = document.getElementById('chatbotTeaserDismiss');
+        this.minimize = document.getElementById('chatbotMinimize');
+        this.footer = document.getElementById('chatbotFooter');
+        this.composer = document.getElementById('chatbotComposer');
+        this.composerLabel = document.getElementById('chatbotComposerLabel');
+        this.clock = document.getElementById('phoneClock');
 
         // Detecta se estamos numa subpágina (pages/) para ajustar o caminho do avatar
         this.avatarPath = '/assets/img/logos/luminia.webp';
@@ -35,6 +40,12 @@ class Chatbot {
     init() {
         this.toggle.addEventListener('click', () => this.toggleChat());
         this.close.addEventListener('click', () => this.closeChat());
+        if (this.minimize) this.minimize.addEventListener('click', () => this.closeChat());
+        if (this.composer) this.composer.addEventListener('click', () => this.toggleOptionsPanel());
+        // Tocar na conversa fecha o painel de opções
+        this.body.addEventListener('click', () => this.toggleOptionsPanel(false));
+        const firstTime = document.getElementById('chatbotFirstTime');
+        if (firstTime) firstTime.textContent = this._time();
         this.showInitialOptions();
         this.initTeaser();
     }
@@ -43,15 +54,38 @@ class Chatbot {
         const isActive = this.box.classList.toggle('active');
         this.toggle.classList.toggle('active');
         this.hideTeaser();
+        document.body.classList.toggle('chatbot-open', isActive);
         if (isActive) {
             if (this.badge) this.badge.style.display = 'none';
+            this.updateClock();
             setTimeout(() => this.scrollToBottom(), 300);
+        } else {
+            this.toggleOptionsPanel(false);
         }
     }
 
     closeChat() {
         this.box.classList.remove('active');
         this.toggle.classList.remove('active');
+        document.body.classList.remove('chatbot-open');
+        this.toggleOptionsPanel(false);
+    }
+
+    // ── Painel de opções (abre para cima ao tocar na barra) ───
+    toggleOptionsPanel(force) {
+        if (!this.footer) return;
+        const open = typeof force === 'boolean' ? force : !this.footer.classList.contains('open');
+        this.footer.classList.toggle('open', open);
+        if (this.composer) this.composer.setAttribute('aria-expanded', String(open));
+    }
+
+    // ── Relógio da barra de status e hora das mensagens ───────
+    _time() {
+        return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    updateClock() {
+        if (this.clock) this.clock.textContent = this._time();
     }
 
     // ── Balão de convite proativo ──────────────────────────────
@@ -118,6 +152,11 @@ class Chatbot {
                 content.appendChild(p);
             }
 
+            const time = document.createElement('span');
+            time.className = 'message-time';
+            time.textContent = this._time();
+            content.appendChild(time);
+
             messageDiv.appendChild(avatar);
             messageDiv.appendChild(content);
             this.body.appendChild(messageDiv);
@@ -135,6 +174,7 @@ class Chatbot {
     <p><a href="${href}" ${external ? 'target="_blank" rel="noopener"' : ''} class="chatbot-link">
         <i class="${icon}"></i> ${label}
     </a></p>
+    <span class="message-time">${this._time()}</span>
 </div>`;
         this.body.appendChild(div);
         this.scrollToBottom();
@@ -162,7 +202,13 @@ class Chatbot {
         if (indicator && indicator.parentNode) indicator.parentNode.removeChild(indicator);
     }
 
-    clearOptions() { this.options.innerHTML = ''; }
+    clearOptions() {
+        this.options.innerHTML = '';
+        this.toggleOptionsPanel(false);
+        if (this.footer) this.footer.classList.remove('has-options');
+        if (this.composer) this.composer.disabled = true;
+        if (this.composerLabel) this.composerLabel.textContent = 'Aguarde…';
+    }
 
     // ── Exibe botões de opção ─────────────────────────────────
     showOptions(optionsArray) {
@@ -180,6 +226,9 @@ class Chatbot {
                 : () => this.handleOption(option);
             this.options.appendChild(btn);
         });
+        if (this.footer) this.footer.classList.add('has-options');
+        if (this.composer) this.composer.disabled = false;
+        if (this.composerLabel) this.composerLabel.textContent = 'Toque para escolher…';
     }
 
     // ── Menu com NO MÁXIMO 4 botões ───────────────────────────
