@@ -2904,8 +2904,12 @@ html.intro-ativa body {
     animation: intro-nome-in .8s ease 1s forwards;
 }
 
-.intro-splash__nome span {
+.intro-splash__nome .fenix {
     color: var(--red);
+}
+
+.intro-splash__nome .num193 {
+    color: var(--amber);
 }
 
 @keyframes intro-nome-in {
