@@ -2847,3 +2847,95 @@ mark.search-highlight {
         justify-content: center;
     }
 }
+
+/* ── Tela de abertura (1º acesso) ──
+   Só aparece quando o script do <head> adiciona a classe html.intro-ativa. */
+#intro-splash {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    transition: opacity .6s ease, visibility .6s ease;
+}
+
+html.intro-ativa #intro-splash {
+    display: flex;
+}
+
+html.intro-ativa body {
+    overflow: hidden;
+}
+
+#intro-splash.intro-splash--saindo {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-splash__conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 1.5rem;
+    text-align: center;
+}
+
+.intro-splash__video {
+    display: block;
+    width: min(420px, 72vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    background: #fff;
+}
+
+.intro-splash__nome {
+    margin-top: .25rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
+    letter-spacing: .02em;
+    line-height: 1.1;
+    color: var(--navy);
+    opacity: 0;
+    animation: intro-nome-in .8s ease 1s forwards;
+}
+
+.intro-splash__nome span {
+    color: var(--red);
+}
+
+@keyframes intro-nome-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.intro-splash__pular {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    padding: .5rem 1.1rem;
+    font: 500 .95rem var(--font-body);
+    color: var(--text-muted);
+    background: transparent;
+    border: 1px solid var(--gray-light);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: color var(--transition), border-color var(--transition);
+}
+
+.intro-splash__pular:hover,
+.intro-splash__pular:focus-visible {
+    color: var(--red);
+    border-color: var(--red);
+}
