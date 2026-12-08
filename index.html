@@ -60,13 +60,14 @@
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-v13-latin-700.woff2"
         crossorigin>
 
-    <!-- Tela de abertura (só no 1º acesso): a decisão é tomada antes da 1ª pintura,
+    <!-- Tela de abertura (só 1x por dia): a decisão é tomada antes da 1ª pintura,
          para a página inicial não "piscar" antes do vídeo. Pula para robôs/PageSpeed e
          para quem prefere menos movimento. Estilos em style.css (seção "Tela de abertura"). -->
     <script>
         (function () {
             try {
-                if (localStorage.getItem('ff193_intro_vista')) return;
+                var h = new Date(), hoje = h.getFullYear() + '-' + (h.getMonth() + 1) + '-' + h.getDate();
+                if (localStorage.getItem('ff193_intro_vista') === hoje) return; // já vista hoje
                 if (navigator.webdriver || /bot|crawl|spider|lighthouse|pagespeed/i.test(navigator.userAgent)) return;
                 if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
                 document.documentElement.classList.add('intro-ativa');
@@ -654,19 +655,19 @@
 </head>
 
 <body>
-    <!-- ===== TELA DE ABERTURA (1º acesso) ===== -->
+    <!-- ===== TELA DE ABERTURA (1x por dia) ===== -->
     <div id="intro-splash" aria-label="Abertura · Fundação Fênix193">
         <div class="intro-splash__conteudo">
             <video class="intro-splash__video" src="/assets/video/logo-intro.mp4" width="720" height="720" muted
                 playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
-            <p class="intro-splash__nome">Fundação <span class="fenix">Fênix</span><span class="num193">193</span></p>
+            <p class="intro-splash__nome">Fundação Fênix<span>193</span></p>
         </div>
     </div>
     <script>
         (function () {
             var s = document.getElementById('intro-splash');
             if (!s || !document.documentElement.classList.contains('intro-ativa')) return;
-            var v = s.querySelector('video'), b = s.querySelector('.intro-splash__pular'), fechado = false;
+            var v = s.querySelector('video'), fechado = false;
 
             function remover() {
                 document.documentElement.classList.remove('intro-ativa');
@@ -676,7 +677,10 @@
             function fechar(semVisto) {
                 if (fechado) return;
                 fechado = true;
-                if (semVisto !== true) { try { localStorage.setItem('ff193_intro_vista', '1'); } catch (e) { } }
+                if (semVisto !== true) {
+                    var h = new Date(); // guarda a data de hoje (dia local): só volta a aparecer quando o dia mudar
+                    try { localStorage.setItem('ff193_intro_vista', h.getFullYear() + '-' + (h.getMonth() + 1) + '-' + h.getDate()); } catch (e) { }
+                }
                 s.classList.add('intro-splash--saindo');
                 s.addEventListener('transitionend', remover, { once: true });
                 setTimeout(remover, 900);
@@ -684,13 +688,10 @@
 
             v.addEventListener('ended', function () { fechar(); });
             v.addEventListener('error', function () { fechar(true); });
-            b.addEventListener('click', function () { fechar(); });
-            document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fechar(); });
             setTimeout(function () { fechar(); }, 7000); // segurança: nunca prende o visitante
 
             var p = v.play();
             if (p && p.catch) p.catch(function () { fechar(true); }); // autoplay bloqueado (ex.: economia de bateria no iOS)
-            b.focus({ preventScroll: true });
         })();
     </script>
     <!-- @layout:header -->
