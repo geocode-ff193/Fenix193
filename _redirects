@@ -62,7 +62,7 @@
 
 # --- Imagens: caminhos antigos (antes da reorganização em subpastas) -> novos ---
 /assets/ui/*                                        /assets/img/ui/:splat                                       301
-/assets/img/akanniFenix.png                         /assets/img/logos/akanniFenix.png                           301
+/assets/img/akanniff193_transp.webp                         /assets/img/logos/akanniff193_transp.webp                           301
 /assets/img/bomb_01.webp                            /assets/img/galeria/bomb_01.webp                            301
 /assets/img/bomb_02-mobile.webp                     /assets/img/galeria/bomb_02-mobile.webp                     301
 /assets/img/bomb_02.webp                            /assets/img/galeria/bomb_02.webp                            301
