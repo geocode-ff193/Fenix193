@@ -19,47 +19,51 @@
   "sobre": "A Fundação Fênix193 é uma entidade sem fins lucrativos, com sede em Aracaju (SE), que apoia o Corpo de Bombeiros Militar de Sergipe e a Proteção e Defesa Civil, promovendo a segurança e o bem-estar da sociedade sergipana.",
   "logos": [
     {
-      "nome": "Logotipo com fundo transparente",
-      "descricao": "Para fundos coloridos, escuros e sobre imagens. PNG de alta resolução (2048 × 2048 px).",
-      "arquivo": "/assets/img/logos/fenix193-logo-transparente.png",
-      "previa": "/assets/img/logos/fenix193-logo-transparente-previa.webp",
+      "nome": "Logotipo principal (vertical)",
+      "descricao": "Versão oficial, com símbolo e nome. Use sempre que houver espaço, em documentos, cartazes e materiais impressos de fundo claro. (1024 × 1024 px).",
+      "arquivo": "/assets/img/logos/ff193_transp.png",
+      "previa": "/assets/img/logos/ff193_transp.webp",
       "formato": "PNG",
       "fundo": "xadrez"
     },
     {
-      "nome": "Logotipo com fundo branco",
-      "descricao": "Para documentos e materiais impressos em fundo claro. PNG (1200 × 1200 px).",
-      "arquivo": "/assets/img/logos/fenix193-logo-fundo-branco.png",
-      "previa": "/assets/img/logos/fenix193-logo-fundo-branco-previa.webp",
+      "nome": "Logotipo horizontal",
+      "descricao": "Para espaços largos e de pouca altura, como cabeçalhos, rodapés, assinaturas de e-mail, faixas e banners. (1376 × 768 px).",
+      "arquivo": "/assets/img/logos/ff193_horizontal_transp.png",
+      "previa": "/assets/img/logos/ff193_horizontal_transp.webp",
       "formato": "PNG",
-      "fundo": "branco"
+      "fundo": "xadrez"
+    },
+    {
+      "nome": "Símbolo",
+      "descricao": "A fênix sem o nome. Para avatares, ícones, selos e brindes, quando a Fundação já estiver identificada no contexto. (1024 × 1024 px).",
+      "arquivo": "/assets/img/logos/ff193_simb_transp.png",
+      "previa": "/assets/img/logos/ff193_simb_transp.webp",
+      "formato": "PNG",
+      "fundo": "xadrez"
+    },
+    {
+      "nome": "Logotipo tipográfico",
+      "descricao": "Somente o nome, sem o símbolo. Para espaços reduzidos em altura ou quando a fênix já aparece em outro ponto da peça. (1024 × 1024 px).",
+      "arquivo": "/assets/img/logos/ff193_txt_transp.png",
+      "previa": "/assets/img/logos/ff193_txt_transp.webp",
+      "formato": "PNG",
+      "fundo": "xadrez"
     }
   ],
   "fotos": [
     {
-      "arquivo": "/assets/img/logos/loremipsum.jpeg",
-      "previa": "/assets/img/logos/loremipsum.jpeg",
-      "legenda": "LOREM IPSUM",
-      "credito": "Foto: LOREM IPSUM"
-    },
-    {
-      "arquivo": "/assets/img/logos/loremipsum.jpeg",
-      "previa": "/assets/img/logos/loremipsum.jpeg",
-      "legenda": "LOREM IPSUM",
-      "credito": "Foto: LOREM IPSUM"
+      "arquivo": "/assets/img/galeria/bomb_30.webp",
+      "previa": "/assets/img/galeria/bomb_30.webp",
+      "legenda": "Quartel do Corpo de Bombeiros Militar de Sergipe, em Aracaju.",
+      "credito": "Foto: CBMSE"
     }
   ],
   "notas": [
     {
-      "titulo": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
-      "data": "2026-12-02",
-      "resumo": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
-      "link": "#"
-    },
-    {
-      "titulo": "Lorem ipsum dolor sit amet consectetur adipiscing elit.",
-      "data": "2026-12-02",
-      "resumo": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Sit amet consectetur adipiscing elit quisque faucibus ex. Adipiscing elit quisque faucibus ex sapien vitae pellentesque.",
+      "titulo": "Inauguração do site da Fundação Fênix193",
+      "data": "2026-12-09",
+      "resumo": "A Fundação Fênix193 lança seu site oficial, com informações institucionais, notícias e materiais para a imprensa.",
       "link": "#"
     }
   ]
