@@ -1,28 +1,28 @@
 rules_version = '2';
 
 // ============================================================
-//  FUNDAÇÃO FÊNIX 193 — Firestore Security Rules  v1.10.0
-//  Outubro 2026
+//  FUNDAÇÃO FÊNIX 193 — Firestore Security Rules  v1.11.0
+//  Dezembro 2026
 //
 //  Coleções protegidas:
 //    admins            → acesso restrito ao próprio UID
 //    contacts          → criação pública com validação; gestão Grau 1/4
-//    transparency_docs → leitura pública; escrita Grau 1/3
 //    news              → leitura pública; escrita Grau 1/2
 //    eventos           → leitura pública; escrita Grau 1/5 (Atuação)
 //    projetos          → leitura pública; escrita Grau 1/5 (Atuação)
 //    capacitacao       → leitura pública; escrita Grau 1/5 (Atuação)
-//    timeline          → leitura pública; escrita Grau 1/6 (Edição)
-//    apoiadores        → leitura pública; escrita Grau 1/6 (Edição)
 //    site_stats        → leitura pública; escrita Grau 1/6 (Edição > Números)
 //    galeria           → leitura pública SÓ de álbuns publicados; escrita Grau 1/6 (Edição > Galeria)
+//
+//  Conteúdo editado por arquivo (não passa mais pelo Firestore): linha do tempo,
+//  documentos de transparência e organizações (pasta data/ do site).
 //
 //  Grau de Administração:
 //    Cada admin pode ter um ou mais graus, em admins/{uid}.graus
 //    (array de números). Grau 1 dá acesso a tudo.
 //      1 = Acesso a Tudo        4 = Contatos
 //      2 = Notícias             5 = Atuação (Projetos/Capacitação/Eventos)
-//      3 = Transparência        6 = Edição (Linha do Tempo/Apoiadores/Números/Galeria)
+//      3 = (sem uso)            6 = Edição (Números/Galeria)
 //    Suporte Técnico é liberado a qualquer grau.
 //    Sem o campo "graus" (contas antigas), assume-se [1] — acesso total.
 //
@@ -96,17 +96,6 @@ service cloud.firestore {
     }
 
     /** Documento publicado no portal de transparência */
-    function isValidTransparencyDoc() {
-      let d = request.resource.data;
-      let cats = [
-        'Prestação de Contas', 'Relatórios Institucionais',
-        'Estatuto Social', 'Certidões', 'Contratos', 'Editais', 'Atas'
-      ];
-      return d.keys().hasAll(['nome', 'link', 'categoria', 'createdAt'])
-          && requiredString(d.nome)   && d.nome.size()      <= 200
-          && requiredString(d.link)   && d.link.size()      <= 500
-          && d.categoria in cats;
-    }
 
     /** Notícia publicada pelo painel */
     function isValidNews() {
@@ -160,23 +149,8 @@ service cloud.firestore {
     }
 
     /** Marco da linha do tempo publicado pelo painel (Edição > Linha do Tempo) */
-    function isValidTimeline() {
-      let d = request.resource.data;
-      return d.keys().hasAll(['ano', 'tag', 'titulo', 'descricao', 'createdAt'])
-          && requiredString(d.ano)       && d.ano.size()       <= 20
-          && requiredString(d.tag)       && d.tag.size()       <= 60
-          && requiredString(d.titulo)    && d.titulo.size()    <= 200
-          && requiredString(d.descricao) && d.descricao.size() <= 3000;
-    }
 
     /** Apoiador/parceiro publicado pelo painel (Edição > Apoiadores) */
-    function isValidApoiador() {
-      let d = request.resource.data;
-      return d.keys().hasAll(['nome', 'foto', 'createdAt'])
-          && requiredString(d.nome) && d.nome.size() <= 200
-          && requiredString(d.foto) && d.foto.size() <= 500
-          && (!('link' in d.keys()) || d.link == null || (d.link is string && d.link.size() <= 500));
-    }
 
     /** Álbum da galeria publicado pelo painel (Edição > Galeria)
      *  fotos = lista de mapas { id (public_id do Cloudinary), w, h, alt }.
@@ -237,19 +211,6 @@ service cloud.firestore {
     }
 
     // ──────────────────────────────────────────────────────────
-    //  TRANSPARENCY_DOCS
-    //  Leitura: pública (portal de transparência).
-    //  Criação / atualização / exclusão: admins com Grau 1 ou 3,
-    //           sujeita à validação de campos.
-    // ──────────────────────────────────────────────────────────
-    match /transparency_docs/{docId} {
-      allow read:   if true;
-      allow create: if hasGrau(3) && isValidTransparencyDoc();
-      allow update: if hasGrau(3) && isValidTransparencyDoc();
-      allow delete: if hasGrau(3);
-    }
-
-    // ──────────────────────────────────────────────────────────
     //  NEWS
     //  Leitura: pública (blog de notícias).
     //  Criação / atualização / exclusão: admins com Grau 1 ou 2,
@@ -300,33 +261,6 @@ service cloud.firestore {
       allow update: if hasGrau(5) && isValidCapacitacao();
       allow delete: if hasGrau(5);
     }
-
-    // ──────────────────────────────────────────────────────────
-    //  LINHA DO TEMPO
-    //  Leitura: pública (página Nossa História).
-    //  Criação / atualização / exclusão: admins com Grau 1 ou 6
-    //           (Edição), sujeita à validação de campos.
-    // ──────────────────────────────────────────────────────────
-    match /timeline/{docId} {
-      allow read:   if true;
-      allow create: if hasGrau(6) && isValidTimeline();
-      allow update: if hasGrau(6) && isValidTimeline();
-      allow delete: if hasGrau(6);
-    }
-
-    // ──────────────────────────────────────────────────────────
-    //  APOIADORES
-    //  Leitura: pública (página Parcerias).
-    //  Criação / atualização / exclusão: admins com Grau 1 ou 6
-    //           (Edição), sujeita à validação de campos.
-    // ──────────────────────────────────────────────────────────
-    match /apoiadores/{docId} {
-      allow read:   if true;
-      allow create: if hasGrau(6) && isValidApoiador();
-      allow update: if hasGrau(6) && isValidApoiador();
-      allow delete: if hasGrau(6);
-    }
-
 
     // ──────────────────────────────────────────────────────────
     //  SITE_STATS

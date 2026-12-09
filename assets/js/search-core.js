@@ -371,7 +371,7 @@ async function doLoadCache() {
     try {
         const [newsSnap, docsSnap, projetosSnap, capacitacaoSnap, eventosSnap, timelineSnap, apoiadoresSnap, galeriaSnap] = await Promise.all([
             getDocs(query(collection(db, 'news'), orderBy('createdAt', 'desc'), limit(30))),
-            jsonSnap('/data/documentos.json', (i) => (i && i.nome && i.categoria && /^(https?:\/\/|\/)/.test(String(i.link || ''))) ? { nome: i.nome, categoria: i.categoria, link: i.link, createdAt: i.data ? new Date(i.data + 'T12:00:00') : null } : null, () => getDocs(query(collection(db, 'transparency_docs'), orderBy('createdAt', 'desc')))),
+            jsonSnap('/data/documentos.json', (i) => (i && i.nome && i.categoria && /^(https?:\/\/|\/)/.test(String(i.link || ''))) ? { nome: i.nome, categoria: i.categoria, link: i.link, createdAt: i.data ? new Date(i.data + 'T12:00:00') : null } : null),
             getDocs(query(collection(db, 'projetos'), orderBy('createdAt', 'desc'))),
             getDocs(query(collection(db, 'capacitacao'), orderBy('createdAt', 'desc'))),
             getDocs(query(collection(db, 'eventos'), orderBy('createdAt', 'desc'))),
