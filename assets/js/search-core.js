@@ -229,6 +229,14 @@ export const STATIC_INDEX = [
         icon: 'fa-building-columns',
         link: '/pages/institucional/instituidores',
         keywords: 'instituidores doadores fundadores organizações instituto luciano barreto júnior ilbj rede primavera shopping jardins universidade tiradentes unit'
+    },
+    {
+        title: 'Como Doar',
+        sub: 'PIX, QR Code e dados bancários',
+        category: 'Página',
+        icon: 'fa-hand-holding-heart',
+        link: '/pages/colabore/doar',
+        keywords: 'doar doação doacao pix qr code conta bancária contribuir ajudar colaborar transferência'
     }
 ];
 
