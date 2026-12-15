@@ -2477,7 +2477,7 @@ mark.search-highlight {
 /* ── Grid de 4 colunas ── */
 .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 2fr 1fr 1.5fr;
+    grid-template-columns: 1.3fr 2.9fr 1fr 1.5fr;
     gap: 32px;
     align-items: start;
 }
@@ -2552,19 +2552,24 @@ mark.search-highlight {
    COLUNA 2 · NAVEGAÇÃO (grade 2×N interna)
 ──────────────────────────────────────────── */
 .footer-nav-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 12px;
+    display: block;
+    columns: 3;
+    column-gap: 18px;
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
+.footer-nav-grid li {
+    break-inside: avoid;
+    margin-bottom: 7px;
+}
+
 .footer-nav-grid li a {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.8rem;
+    gap: 5px;
+    font-size: 0.75rem;
     color: rgba(255, 255, 255, 0.58);
     text-decoration: none;
     transition: color var(--transition);
@@ -2779,6 +2784,10 @@ mark.search-highlight {
         grid-template-columns: 1fr 1fr;
         gap: 28px;
     }
+
+    .footer-nav-grid {
+        columns: 2;
+    }
 }
 
 /* Mobile — ≤ 768px */
@@ -2809,8 +2818,7 @@ mark.search-highlight {
 
     /* Navegação: mantém 2 colunas lado a lado */
     .footer-nav-grid {
-        grid-template-columns: 1fr 1fr;
-        justify-items: start;
+        columns: 2;
         max-width: 320px;
         margin: 0 auto;
     }
@@ -2846,61 +2854,4 @@ mark.search-highlight {
     .footer-legal-links {
         justify-content: center;
     }
-}
-
-/* ── Tela de abertura (1x por dia) ──
-   Só aparece quando o script do <head> adiciona a classe html.intro-ativa. */
-#intro-splash {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: #fff;
-    transition: opacity .6s ease, visibility .6s ease;
-}
-
-html.intro-ativa #intro-splash {
-    display: flex;
-}
-
-html.intro-ativa body {
-    overflow: hidden;
-}
-
-#intro-splash.intro-splash--saindo {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.intro-splash__conteudo {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 1.5rem;
-    text-align: center;
-}
-
-.intro-splash__video {
-    display: block;
-    width: min(520px, 82vw);
-    height: auto;
-    aspect-ratio: 1 / 1;
-    background: #fff;
-}
-
-/* O nome da fundação já aparece no vídeo; o texto fica só para leitores de tela */
-.intro-splash__nome {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
 }
