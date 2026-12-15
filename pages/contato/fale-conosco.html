@@ -516,7 +516,25 @@
                                 </a></li>
                         </ul>
                     </li>
-                        <li><a href="/#como-ajudar">Colabore</a></li>
+                        <li class="has-dropdown">
+                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/pages/colabore">
+                                    Como Colaborar
+                                </a></li>
+                            <li><a href="/pages/colabore/doar">
+                                    Doar
+                                </a></li>
+                            <li><a href="/pages/colabore/seja-parceiro">
+                                    Seja Parceiro
+                                </a></li>
+                            <li><a href="/pages/colabore/seja-voluntario">
+                                    Seja Voluntário
+                                </a></li>
+                        </ul>
+                    </li>
     
                         <!-- AkanniHUB + Redes (somente no menu mobile) -->
                         <li class="menu-mobile-extras">
@@ -588,9 +606,7 @@
                                 <div class="contact-icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
                                 <div>
                                     <strong>E-mail</strong>
-                                    <span>contato@fenix193.org.br</span><br>
-                                    <span>denuncia@fenix193.org.br</span><br>
-                                    <span>suporte@fenix193.org.br</span>
+                                    <span>contato@fenix193.org.br</span>
                                 </div>
                             </li>
                         </ul>
@@ -599,18 +615,18 @@
                             <i class="fas fa-shield-halved" aria-hidden="true"></i>
                             <p><strong>Denúncias</strong> podem ser enviadas sem identificação: marque a opção
                                 &ldquo;Quero enviar sem me identificar&rdquo; no formulário.</p>
-                        </div><div class="contact-notice">
-                            <i class="fas fa-star" aria-hidden="true"></i>
-                            <p><strong>Gostou do nosso trabalho?</strong> Sua avaliação no Google ajuda mais pessoas a conhecerem a Fundação.
-                                <a href="https://g.page/r/CSs-dW7-kpUVEBM/review" class="contact-review-link" target="_blank"
-                                    rel="noopener noreferrer" aria-label="Avalie no Google (abre em nova aba)">Avalie no Google</a>
-                            </p>
                         </div>
                         <div class="contact-emergency">
                             <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
                             <p><strong>Emergência?</strong> Ligue <strong>193</strong> (Corpo de Bombeiros). Este
                                 formulário não atende ocorrências em andamento.</p>
                         </div>
+                <div class="contact-notice">
+                    <i class="fas fa-star" aria-hidden="true"></i>
+                    <p><strong>Gostou do nosso trabalho?</strong> Sua avaliação no Google ajuda mais pessoas a conhecerem a Fundação.
+                        <a href="https://g.page/r/CSs-dW7-kpUVEBM/review" class="contact-review-link" target="_blank" rel="noopener noreferrer"
+                            aria-label="Avalie no Google (abre em nova aba)">Avalie no Google</a></p>
+                </div>
                     </aside>
 
                     <!-- ===== COLUNA DIREITA · Formulário ===== -->
@@ -832,6 +848,8 @@
                                 Contato</a></li>
                         <li><a href="/pages/contato/imprensa"><i class="fas fa-chevron-right" aria-hidden="true"></i>
                                 Imprensa</a></li>
+                        <li><a href="/pages/colabore"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Colabore</a></li>
                     </ul>
                 </div>
 
@@ -994,55 +1012,34 @@
             <span class="chatbot-badge">1</span>
         </button>
         <div class="chatbot-box" id="chatbotBox">
-            <div class="phone-screen">
-                <div class="phone-statusbar" aria-hidden="true">
-                    <span id="phoneClock">12:00</span>
-                    <span class="phone-notch"></span>
-                    <span class="phone-status-icons">
-                        <i class="fas fa-signal"></i>
-                        <i class="fas fa-wifi"></i>
-                        <i class="fas fa-battery-full"></i>
-                    </span>
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <img src="/assets/img/logos/luminia.webp" alt="LuminIA" width="44" height="44" loading="lazy">
                 </div>
-                <div class="chatbot-header">
-                    <button class="chatbot-minimize" id="chatbotMinimize" aria-label="Minimizar chat">
-                        <i class="fas fa-chevron-left"></i>
-                    </button>
-                    <div class="chatbot-avatar">
-                        <img src="/assets/img/logos/luminia.webp" alt="LuminIA" width="44" height="44" loading="lazy">
-                    </div>
-                    <div class="chatbot-info">
-                        <h4>LuminIA</h4>
-                        <p class="chatbot-status">
-                            <span class="status-dot"></span>Online
-                        </p>
-                    </div>
-                    <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
-                        <i class="fas fa-times"></i>
-                    </button>
+                <div class="chatbot-info">
+                    <h4>LuminIA</h4>
+                    <p class="chatbot-status">
+                        <span class="status-dot"></span>Online
+                    </p>
                 </div>
-                <div class="chatbot-body" id="chatbotBody">
-                    <div class="chatbot-message bot-message">
-                        <div class="message-avatar">
-                            <img src="/assets/img/logos/luminia.webp" alt="Bot" width="36" height="36" loading="lazy">
-                        </div>
-                        <div class="message-content">
-                            <p>Olá! 👋 Sou a LuminIA, sua guia pelo site da Fundação Fênix193. Posso tirar dúvidas,
-                                ajudar a resolver problemas e te levar direto pra onde você precisa. Por onde
-                                começamos?</p>
-                            <span class="message-time" id="chatbotFirstTime"></span>
-                        </div>
+                <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-body" id="chatbotBody">
+                <div class="chatbot-message bot-message">
+                    <div class="message-avatar">
+                        <img src="/assets/img/logos/luminia.webp" alt="Bot" width="36" height="36" loading="lazy">
+                    </div>
+                    <div class="message-content">
+                        <p>Olá! 👋 Sou a LuminIA, sua guia pelo site da Fundação Fênix193. Posso tirar dúvidas,
+                            ajudar a resolver problemas e te levar direto pra onde você precisa. Por onde
+                            começamos?</p>
                     </div>
                 </div>
-                <div class="chatbot-footer" id="chatbotFooter">
-                    <div class="chatbot-options" id="chatbotOptions"></div>
-                    <button class="chatbot-composer" id="chatbotComposer" aria-expanded="false"
-                        aria-controls="chatbotOptions">
-                        <span id="chatbotComposerLabel">Toque para escolher…</span>
-                        <i class="fas fa-chevron-up" aria-hidden="true"></i>
-                    </button>
-                    <div class="phone-homebar" aria-hidden="true"></div>
-                </div>
+            </div>
+            <div class="chatbot-footer" id="chatbotFooter">
+                <div class="chatbot-options" id="chatbotOptions"></div>
             </div>
         </div>
     </div>

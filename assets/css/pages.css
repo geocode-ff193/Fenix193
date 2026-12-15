@@ -3576,3 +3576,18 @@ RESPONSIVIDADE
 .check-grid label:hover { border-color: var(--red); }
 .check-grid label:has(input:checked) { background: rgba(225, 34, 23, .06); border-color: var(--red); }
 .check-grid input { flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--red); }
+
+/* ── Colabore: fundo do hero ── */
+.page-hero--colabore {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-colabore.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--colabore {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-colabore-m.webp') center/cover no-repeat;
+    }
+}
