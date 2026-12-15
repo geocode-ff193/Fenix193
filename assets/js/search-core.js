@@ -237,6 +237,22 @@ export const STATIC_INDEX = [
         icon: 'fa-hand-holding-heart',
         link: '/pages/colabore/doar',
         keywords: 'doar doação doacao pix qr code conta bancária contribuir ajudar colaborar transferência'
+    },
+    {
+        title: 'Seja Parceiro',
+        sub: 'Envie a proposta da sua empresa',
+        category: 'Página',
+        icon: 'fa-handshake',
+        link: '/pages/colabore/seja-parceiro',
+        keywords: 'parceiro parceria empresa empresarial patrocínio apoiar marca proposta colaborar'
+    },
+    {
+        title: 'Seja Voluntário',
+        sub: 'Cadastre-se para ajudar a Fundação',
+        category: 'Página',
+        icon: 'fa-hand-holding-heart',
+        link: '/pages/colabore/seja-voluntario',
+        keywords: 'voluntário voluntária voluntariado voluntarios ajudar trabalho voluntário cadastro tempo'
     }
 ];
 
