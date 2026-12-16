@@ -4293,3 +4293,184 @@ RESPONSIVIDADE
     line-height: 1.8;
     color: var(--text-muted);
 }
+
+/* ── Seja Parceiro: fundo do hero ── */
+.page-hero--parceiro {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-parceiro.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--parceiro {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-parceiro-m.webp') center/cover no-repeat;
+    }
+}
+
+/* ==========================================================================
+   SEJA PARCEIRO
+   ========================================================================== */
+.partner-benefits {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    list-style: none;
+    margin: 0 0 56px;
+    padding: 0;
+}
+
+.partner-benefit {
+    padding: 26px 24px;
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, .07);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.partner-benefit i {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+    color: #fff;
+    font-size: 1.2rem;
+    background: linear-gradient(135deg, var(--red), var(--amber));
+    border-radius: 14px;
+}
+
+.partner-benefit h3 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+    color: var(--navy);
+}
+
+.partner-benefit p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+
+.partner-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    list-style: none;
+    margin: 0 0 56px;
+    padding: 0;
+    counter-reset: step;
+}
+
+.partner-steps li {
+    position: relative;
+    padding: 22px 20px 20px 70px;
+    background: var(--off-white);
+    border-radius: var(--radius-lg);
+    counter-increment: step;
+    line-height: 1.6;
+    color: var(--text-muted);
+}
+
+.partner-steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    background: var(--red);
+    border-radius: 50%;
+}
+
+.partner-steps strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--navy);
+    font-size: 1.05rem;
+}
+
+.partner-form-wrap {
+    max-width: 860px;
+    margin: 0 auto 48px;
+}
+
+.partner-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+}
+
+/* ── Seja Voluntário: fundo do hero ── */
+.page-hero--voluntario {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-voluntario.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--voluntario {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-voluntario-m.webp') center/cover no-repeat;
+    }
+}
+
+/* ── Grupos de caixas de seleção (voluntariado) ── */
+.check-fieldset {
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.check-fieldset>legend {
+    margin-bottom: 10px;
+    padding: 0;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+}
+
+.check-grid label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    line-height: 1.35;
+    color: var(--text);
+    background: var(--white);
+    border: 1.5px solid var(--gray-light);
+    border-radius: 12px;
+    transition: var(--transition);
+}
+
+.check-grid label:hover {
+    border-color: var(--red);
+}
+
+.check-grid label:has(input:checked) {
+    background: rgba(225, 34, 23, .06);
+    border-color: var(--red);
+}
+
+.check-grid input {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--red);
+}
