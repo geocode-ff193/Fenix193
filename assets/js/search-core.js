@@ -144,10 +144,10 @@ export const STATIC_INDEX = [
     },
     {
         title: 'Como Colaborar',
-        sub: 'Doações e voluntariado',
+        sub: 'Doar, ser parceiro ou voluntário',
         category: 'Contato',
         icon: 'fa-hand-holding-heart',
-        link: '/#como-ajudar',
+        link: '/pages/colabore',
         keywords: 'doação voluntariado parcerias ajudar colaborar contribuir pix transferência como ajudar'
     },
     {

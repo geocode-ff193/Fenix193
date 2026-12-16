@@ -48,6 +48,7 @@
 /quem-somos                      /pages/institucional/quem-somos            302
 /instituidores                   /pages/institucional/instituidores         302
 /imprensa                        /pages/contato/imprensa                    302
+/colabore                        /pages/colabore                            302
 /doar                            /pages/colabore/doar                       302
 /doacao                          /pages/colabore/doar                       302
 /voluntario                      /pages/colabore/seja-voluntario            302
@@ -62,7 +63,7 @@
 
 # --- Imagens: caminhos antigos (antes da reorganização em subpastas) -> novos ---
 /assets/ui/*                                        /assets/img/ui/:splat                                       301
-/assets/img/akanniff193_transp.webp                         /assets/img/logos/akanniff193_transp.webp                           301
+/assets/img/akanniFenix.png                         /assets/img/logos/akanniFenix.png                           301
 /assets/img/bomb_01.webp                            /assets/img/galeria/bomb_01.webp                            301
 /assets/img/bomb_02-mobile.webp                     /assets/img/galeria/bomb_02-mobile.webp                     301
 /assets/img/bomb_02.webp                            /assets/img/galeria/bomb_02.webp                            301
