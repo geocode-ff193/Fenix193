@@ -616,11 +616,11 @@
                     try { document.execCommand('copy'); ok(); } catch (e) { say('Não foi possível copiar. Selecione o texto e copie manualmente.'); } document.body.removeChild(ta); }
                 if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, fallback); else fallback();
             }
-            function field(dl, label, value, copyLabel) {
+            function field(dl, label, value, copyLabel, copyText) {
                 if (!value) return;
                 var wrap = el('div', 'donate-field'); wrap.appendChild(el('dt', null, label)); wrap.appendChild(el('dd', null, value));
                 if (copyLabel) { var b = el('button', 'donate-copy'); b.type = 'button'; b.appendChild(icon('fas fa-copy')); b.appendChild(document.createTextNode(' Copiar'));
-                    b.setAttribute('aria-label', 'Copiar ' + copyLabel); b.addEventListener('click', function () { copy(value, copyLabel); }); wrap.appendChild(b); }
+                    b.setAttribute('aria-label', 'Copiar ' + copyLabel); b.addEventListener('click', function () { copy(copyText || value, copyLabel); }); wrap.appendChild(b); }
                 dl.appendChild(wrap);
             }
             fetch('/data/doacao.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
@@ -630,11 +630,10 @@
                     var qr = safePath(p.qrcode);
                     if (qr) { var box = el('div', 'donate-qr'), img = el('img'); img.src = qr; img.alt = 'QR Code PIX da Fundação Fênix193'; img.width = 240; img.height = 240; img.loading = 'lazy'; box.appendChild(img); card.appendChild(box); }
                     var dl = el('dl', 'donate-fields');
-                    field(dl, 'Chave PIX' + (p.tipoChave ? ' (' + p.tipoChave + ')' : ''), p.chave, 'chave PIX');
+                    field(dl, 'Chave PIX' + (p.tipoChave ? ' (' + p.tipoChave + ')' : ''), p.chave, 'chave PIX', p.chaveCopia);
                     field(dl, 'Favorecido', p.favorecido); field(dl, 'CNPJ', p.cnpj); field(dl, 'Cidade', p.cidade);
-                    if (p.copiaECola) field(dl, 'PIX copia e cola', 'Código disponível para copiar', 'código PIX copia e cola') || null;
+                    if (p.copiaECola) field(dl, 'PIX copia e cola', 'Código disponível para copiar', 'código PIX copia e cola', p.copiaECola);
                     card.appendChild(dl);
-                    if (p.copiaECola) { var last = dl.lastChild; if (last) { var btn = last.querySelector('button'); if (btn) { var n = btn.cloneNode(true); btn.replaceWith(n); n.addEventListener('click', function () { copy(p.copiaECola, 'Código PIX copia e cola'); }); } } }
                     cards.push(card);
                 }
                 if (c.banco && c.conta) {

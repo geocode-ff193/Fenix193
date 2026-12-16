@@ -1,21 +1,22 @@
 {
   "_instrucoes": [
     "Edite SOMENTE este arquivo para atualizar a página Como Doar (e, depois, a caixa de doação da home).",
-    "pix: preencha tipoChave (CNPJ, e-mail, telefone ou aleatória), chave e cidade. qrcode é o caminho da imagem do QR Code, que você coloca em assets/img/doacao/ (ex.: /assets/img/doacao/qr-pix.png). copiaECola é opcional (o código 'PIX copia e cola').",
+    "pix: tipoChave, chave (como aparece na tela), chaveCopia (o que o botão Copiar copia; para CNPJ, só números), cidade, qrcode (caminho da imagem do QR Code, em assets/img/doacao/) e copiaECola (código 'PIX copia e cola').",
     "conta: preencha banco, agencia, conta e tipoConta (ex.: Conta corrente).",
     "Cada cartão só aparece quando tem os dados mínimos: PIX precisa de chave ou qrcode; conta precisa de banco e conta. Enquanto tudo estiver vazio, a página mostra um aviso e os canais de contato.",
     "Confira os dados duas vezes antes de publicar: eles são públicos.",
     "Mantenha o JSON válido: aspas duplas e vírgula entre os itens, sem vírgula depois do último."
   ],
-  "atualizadoEm": "2026-12-11",
+  "atualizadoEm": "2026-12-17",
   "pix": {
-    "tipoChave": "",
-    "chave": "",
+    "tipoChave": "CNPJ",
+    "chave": "68.745.226/0001-55",
     "favorecido": "Fundação Fênix193",
     "cnpj": "68.745.226/0001-55",
     "cidade": "Aracaju",
-    "qrcode": "",
-    "copiaECola": ""
+    "qrcode": "/assets/img/doacao/qr-pix.png",
+    "copiaECola": "00020101021126360014br.gov.bcb.pix0114687452260001555204000053039865802BR5917FUNDACAO FENIX1936007ARACAJU62070503***63041FE8",
+    "chaveCopia": "68745226000155"
   },
   "conta": {
     "banco": "",

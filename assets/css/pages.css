@@ -3591,3 +3591,42 @@ RESPONSIVIDADE
             url('../img/hero/hero-colabore-m.webp') center/cover no-repeat;
     }
 }
+
+/* ── Prestação de Contas: fundo do hero ── */
+.page-hero--prestacao {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-prestacao.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--prestacao {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-prestacao-m.webp') center/cover no-repeat;
+    }
+}
+
+/* ==========================================================================
+   PRESTAÇÃO DE CONTAS (documentos por ano)
+   ========================================================================== */
+.pc-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 36px; }
+.pc-chip { padding: 8px 18px; background: var(--white); color: var(--text); border: 1.5px solid var(--gray-light); border-radius: 999px;
+    font-family: var(--font-body); font-size: .88rem; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.pc-chip:hover, .pc-chip:focus-visible { border-color: var(--red); color: var(--red); }
+.pc-chip[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+.pc-year { margin-bottom: 44px; }
+.pc-year > h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; font-size: clamp(1.7rem, 3vw, 2.2rem); color: var(--navy); }
+.pc-year > h2::after { content: ""; flex: 1; height: 2px; background: var(--gray-light); }
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.pc-card { display: flex; align-items: center; gap: 14px; height: 100%; padding: 16px 18px; color: inherit; text-decoration: none; background: var(--white);
+    border: 1px solid rgba(0, 0, 0, .08); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.pc-card:hover, .pc-card:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--red); }
+.pc-icon { display: grid; place-items: center; flex-shrink: 0; width: 46px; height: 46px; color: var(--red); font-size: 1.2rem; background: rgba(225, 34, 23, .09); border-radius: 12px; }
+.pc-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.pc-name { font-weight: 700; line-height: 1.3; color: var(--navy); overflow-wrap: anywhere; }
+.pc-meta { font-size: .8rem; color: var(--text-muted); }
+.pc-arrow { flex-shrink: 0; font-size: .85rem; color: var(--gray); }
+.pc-card:hover .pc-arrow { color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .pc-card, .pc-chip { transition: none; } .pc-card:hover { transform: none; } }

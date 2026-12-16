@@ -253,6 +253,14 @@ export const STATIC_INDEX = [
         icon: 'fa-hand-holding-heart',
         link: '/pages/colabore/seja-voluntario',
         keywords: 'voluntário voluntária voluntariado voluntarios ajudar trabalho voluntário cadastro tempo'
+    },
+    {
+        title: 'Prestação de Contas',
+        sub: 'Balanços e relatórios por ano',
+        category: 'Documento',
+        icon: 'fa-file-invoice-dollar',
+        link: '/pages/transparencia/prestacao-de-contas',
+        keywords: 'prestação de contas balanço balanços relatório relatórios anuais financeiro transparência recursos'
     }
 ];
 
