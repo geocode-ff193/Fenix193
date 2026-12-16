@@ -261,6 +261,14 @@ export const STATIC_INDEX = [
         icon: 'fa-file-invoice-dollar',
         link: '/pages/transparencia/prestacao-de-contas',
         keywords: 'prestação de contas balanço balanços relatório relatórios anuais financeiro transparência recursos'
+    },
+    {
+        title: 'Documentos',
+        sub: 'Estatuto, certidões, atas e contratos',
+        category: 'Documento',
+        icon: 'fa-folder-open',
+        link: '/pages/transparencia/documentos',
+        keywords: 'documentos estatuto social certidões certidão atas ata contratos cnpj escritura pública inscrição municipal transparência'
     }
 ];
 

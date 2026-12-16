@@ -3630,3 +3630,24 @@ RESPONSIVIDADE
 .pc-arrow { flex-shrink: 0; font-size: .85rem; color: var(--gray); }
 .pc-card:hover .pc-arrow { color: var(--red); }
 @media (prefers-reduced-motion: reduce) { .pc-card, .pc-chip { transition: none; } .pc-card:hover { transform: none; } }
+
+/* ── Documentos: fundo do hero ── */
+.page-hero--documentos {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-documentos.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--documentos {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-documentos-m.webp') center/cover no-repeat;
+    }
+}
+
+.pc-year > h2 .pc-cat-icon { display: inline-grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; color: #fff; font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--red), var(--amber)); border-radius: 12px; }
+.pc-eyebrow { display: block; margin-bottom: 2px; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--red); }
+.pc-count { flex-shrink: 0; padding: 4px 12px; font-family: var(--font-body); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--text-muted); background: var(--off-white); border-radius: 999px; }
