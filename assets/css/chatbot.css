@@ -809,7 +809,7 @@
     overflow-wrap: anywhere;
 }
 
-.chatbot-container.phone-ui .message-content p+p {
+.chatbot-container.phone-ui .message-content p + p {
     margin-top: 6px;
 }
 
@@ -987,15 +987,8 @@
 }
 
 @keyframes lumiNudge {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-3px);
-    }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
 }
 
 .chatbot-container.phone-ui .phone-homebar {
@@ -1017,8 +1010,7 @@
 }
 
 /* ───────── Celular de verdade (e celular deitado): tela cheia ───────── */
-@media (max-width: 640px),
-(max-height: 520px) {
+@media (max-width: 640px), (max-height: 520px) {
     body.chatbot-open {
         overflow: hidden;
     }
@@ -1083,13 +1075,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .chatbot-container.phone-ui .chatbot-composer i,
     .chatbot-container.phone-ui .chatbot-footer.has-options:not(.open) .chatbot-composer i {
         animation: none;
     }
 }
-
 /* =====================================================================
    LUMINIA · VISUAL DE SMARTPHONE (FIM)
    ===================================================================== */
