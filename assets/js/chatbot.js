@@ -35,12 +35,14 @@ class Chatbot {
     init() {
         this.toggle.addEventListener('click', () => this.toggleChat());
         this.close.addEventListener('click', () => this.closeChat());
+        this.buildPhoneFrame();   // visual de smartphone (moldura, barra de status, campo de resposta)
         this.showInitialOptions();
         this.initTeaser();
     }
 
     toggleChat() {
         const isActive = this.box.classList.toggle('active');
+        document.body.classList.toggle('chatbot-open', isActive);
         this.toggle.classList.toggle('active');
         this.hideTeaser();
         if (isActive) {
@@ -50,8 +52,125 @@ class Chatbot {
     }
 
     closeChat() {
+        document.body.classList.remove('chatbot-open');
+        this.setPanel(false);
         this.box.classList.remove('active');
         this.toggle.classList.remove('active');
+    }
+
+    // ── Visual de smartphone ───────────────────────────────────
+    // Reorganiza o markup que já existe em cada página (sem mudar IDs nem a lógica):
+    // moldura + barra de status + cabeçalho + conversa + campo de resposta + barra inferior.
+    buildPhoneFrame() {
+        const container = this.box.closest('.chatbot-container');
+        const header = this.box.querySelector('.chatbot-header');
+        const footer = document.getElementById('chatbotFooter');
+        if (!container || !header || !footer || this.box.querySelector('.phone-screen')) return;
+
+        const screen = document.createElement('div');
+        screen.className = 'phone-screen';
+
+        const status = document.createElement('div');
+        status.className = 'phone-statusbar';
+        status.setAttribute('aria-hidden', 'true');
+        const clock = document.createElement('span');
+        clock.id = 'phoneClock';
+        const notch = document.createElement('span');
+        notch.className = 'phone-notch';
+        const icons = document.createElement('span');
+        icons.className = 'phone-status-icons';
+        ['fa-signal', 'fa-wifi', 'fa-battery-full'].forEach(c => {
+            const i = document.createElement('i');
+            i.className = 'fas ' + c;
+            icons.appendChild(i);
+        });
+        status.append(clock, notch, icons);
+
+        const minimize = document.createElement('button');
+        minimize.type = 'button';
+        minimize.className = 'chatbot-minimize';
+        minimize.id = 'chatbotMinimize';
+        minimize.setAttribute('aria-label', 'Minimizar chat');
+        const back = document.createElement('i');
+        back.className = 'fas fa-chevron-left';
+        minimize.appendChild(back);
+        minimize.addEventListener('click', () => this.closeChat());
+        header.insertBefore(minimize, header.firstChild);
+
+        const composer = document.createElement('button');
+        composer.type = 'button';
+        composer.className = 'chatbot-composer';
+        composer.id = 'chatbotComposer';
+        composer.disabled = true;
+        composer.setAttribute('aria-expanded', 'false');
+        composer.setAttribute('aria-controls', 'chatbotOptions');
+        const label = document.createElement('span');
+        label.id = 'chatbotComposerLabel';
+        label.textContent = 'Escolha uma opção…';
+        const arrow = document.createElement('i');
+        arrow.className = 'fas fa-chevron-up';
+        arrow.setAttribute('aria-hidden', 'true');
+        composer.append(label, arrow);
+        composer.addEventListener('click', () => this.setPanel(!footer.classList.contains('open')));
+
+        const homebar = document.createElement('div');
+        homebar.className = 'phone-homebar';
+        homebar.setAttribute('aria-hidden', 'true');
+        footer.append(composer, homebar);
+
+        screen.append(status, header, this.body, footer);
+        this.box.appendChild(screen);
+        this.box.setAttribute('role', 'dialog');
+        this.box.setAttribute('aria-label', 'Conversa com a LuminIA');
+
+        this.footer = footer;
+        this.composer = composer;
+        this.composerLabel = label;
+        container.classList.add('phone-ui');
+        this.stampInitial();
+    }
+
+    hhmm() {
+        return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    timeStamp() {
+        const t = document.createElement('span');
+        t.className = 'message-time';
+        t.textContent = this.hhmm();
+        return t;
+    }
+
+    // Relógio da barra de status + hora na mensagem de boas-vindas (que já vem no HTML)
+    stampInitial() {
+        const tick = () => {
+            const h = this.hhmm();
+            const clock = document.getElementById('phoneClock');
+            if (clock) clock.textContent = h;
+            this.body.querySelectorAll('.message-content').forEach(c => {
+                if (!c.querySelector('.message-time')) c.appendChild(this.timeStamp());
+            });
+        };
+        tick();
+        setInterval(tick, 30000);
+    }
+
+    // Painel de opções (abre para cima, sobre a conversa)
+    setPanel(open) {
+        if (!this.footer || !this.composer) return;
+        const can = open && !this.composer.disabled;
+        this.footer.classList.toggle('open', can);
+        this.composer.setAttribute('aria-expanded', String(can));
+    }
+
+    setComposer(ready) {
+        if (!this.composer) return;
+        this.composer.disabled = !ready;
+        if (this.composerLabel) {
+            this.composerLabel.textContent = ready ? 'Toque para escolher…' : 'LuminIA está digitando…';
+        }
+        this.footer.classList.toggle('has-options', ready);
+        if (!ready) this.setPanel(false);
     }
 
     // ── Balão de convite proativo ──────────────────────────────
@@ -118,6 +237,7 @@ class Chatbot {
                 content.appendChild(p);
             }
 
+            content.appendChild(this.timeStamp());
             messageDiv.appendChild(avatar);
             messageDiv.appendChild(content);
             this.body.appendChild(messageDiv);
@@ -135,6 +255,7 @@ class Chatbot {
     <p><a href="${href}" ${external ? 'target="_blank" rel="noopener"' : ''} class="chatbot-link">
         <i class="${icon}"></i> ${label}
     </a></p>
+    <span class="message-time">${this.hhmm()}</span>
 </div>`;
         this.body.appendChild(div);
         this.scrollToBottom();
@@ -162,10 +283,11 @@ class Chatbot {
         if (indicator && indicator.parentNode) indicator.parentNode.removeChild(indicator);
     }
 
-    clearOptions() { this.options.innerHTML = ''; }
+    clearOptions() { this.options.innerHTML = ''; this.setComposer(false); }
 
     // ── Exibe botões de opção ─────────────────────────────────
     showOptions(optionsArray) {
+        const keepOpen = !!(this.footer && this.footer.classList.contains('open'));   // "Mais opções" mantém o painel aberto
         this.clearOptions();
         optionsArray.forEach(option => {
             const btn = document.createElement('button');
@@ -180,6 +302,8 @@ class Chatbot {
                 : () => this.handleOption(option);
             this.options.appendChild(btn);
         });
+        this.setComposer(true);
+        if (keepOpen) this.setPanel(true);
     }
 
     // ── Menu com NO MÁXIMO 4 botões ───────────────────────────

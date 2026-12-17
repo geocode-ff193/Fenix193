@@ -2855,3 +2855,53 @@ mark.search-highlight {
         justify-content: center;
     }
 }
+
+/* ===== ABERTURA (SPLASH) · INÍCIO ===== */
+.ff-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    opacity: 1;
+    transition: opacity .6s ease;
+}
+
+.ff-splash.is-on {
+    display: flex;
+}
+
+.ff-splash.is-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.ff-splash-video {
+    width: min(78vmin, 520px);
+    height: min(78vmin, 520px);
+    object-fit: contain;
+    background: #fff;
+}
+
+.ff-splash-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+body.ff-splash-lock {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ff-splash {
+        transition: none;
+    }
+}
+
+/* ===== ABERTURA (SPLASH) · FIM ===== */
