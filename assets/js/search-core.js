@@ -269,6 +269,14 @@ export const STATIC_INDEX = [
         icon: 'fa-folder-open',
         link: '/pages/transparencia/documentos',
         keywords: 'documentos estatuto social certidões certidão atas ata contratos cnpj escritura pública inscrição municipal transparência'
+    },
+    {
+        title: 'Editais',
+        sub: 'Chamadas públicas e seleções',
+        category: 'Documento',
+        icon: 'fa-bullhorn',
+        link: '/pages/transparencia/editais',
+        keywords: 'editais edital chamada pública chamadas públicas seleção processo seletivo concorrência transparência'
     }
 ];
 
