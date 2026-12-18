@@ -3725,3 +3725,26 @@ RESPONSIVIDADE
 .pc-badge { display: inline-block; margin-right: 6px; padding: 2px 9px; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase;
     color: var(--text-muted); background: var(--off-white); border-radius: 999px; }
 .pc-badge.is-open { color: #6B4A00; background: rgba(248, 186, 37, .3); }
+
+/* ==========================================================================
+   TRANSPARÊNCIA · VISÃO GERAL (cartões de atalho)
+   ========================================================================== */
+.tr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; list-style: none; margin: 0 0 56px; padding: 0; }
+.tr-card { display: flex; align-items: center; gap: 16px; height: 100%; padding: 22px 22px 22px 20px; color: inherit; text-decoration: none; background: var(--white);
+    border: 1px solid rgba(0, 0, 0, .08); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+a.tr-card:hover, a.tr-card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--red); }
+.tr-icon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; color: #fff; font-size: 1.4rem;
+    background: linear-gradient(135deg, var(--red), var(--amber)); border-radius: 16px; }
+.tr-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.tr-title { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; line-height: 1.15; color: var(--navy); }
+.tr-desc { font-size: .92rem; line-height: 1.5; color: var(--text-muted); }
+.tr-count { font-size: .76rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red); }
+.tr-count:empty { display: none; }
+.tr-arrow { flex-shrink: 0; color: var(--gray); transition: transform var(--transition), color var(--transition); }
+a.tr-card:hover .tr-arrow { color: var(--red); transform: translateX(4px); }
+.tr-card.is-soon { opacity: .72; background: var(--off-white); box-shadow: none; }
+.tr-card.is-soon .tr-icon { background: var(--gray); }
+.tr-recent { margin: 0 0 48px; }
+.tr-recent > h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 2.8vw, 2rem); color: var(--navy); }
+@media (prefers-reduced-motion: reduce) { .tr-card, .tr-arrow { transition: none; } a.tr-card:hover { transform: none; } a.tr-card:hover .tr-arrow { transform: none; } }
