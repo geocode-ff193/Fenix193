@@ -3748,3 +3748,28 @@ a.tr-card:hover .tr-arrow { color: var(--red); transform: translateX(4px); }
 .tr-recent { margin: 0 0 48px; }
 .tr-recent > h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 2.8vw, 2rem); color: var(--navy); }
 @media (prefers-reduced-motion: reduce) { .tr-card, .tr-arrow { transition: none; } a.tr-card:hover { transform: none; } a.tr-card:hover .tr-arrow { transform: none; } }
+
+/* ── LGPD: fundo do hero e cartão do encarregado ── */
+.page-hero--lgpd {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-lgpd.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--lgpd {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-lgpd-m.webp') center/cover no-repeat;
+    }
+}
+
+.dpo-card { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 6px 0 16px; padding: 22px 24px; background: var(--white);
+    border: 1px solid rgba(0, 0, 0, .08); border-left: 5px solid var(--red); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.dpo-card .tr-icon { width: 56px; height: 56px; }
+.dpo-card-body { flex: 1 1 240px; min-width: 0; }
+.dpo-card-role { display: block; margin-bottom: 2px; font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.dpo-card-name { display: block; font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.15; color: var(--navy); }
+.dpo-card-mail { display: inline-block; margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.legal-section ol { margin: 0 0 14px; padding-left: 1.3rem; }
+.legal-section ol li { margin-bottom: 8px; }

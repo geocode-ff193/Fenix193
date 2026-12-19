@@ -277,6 +277,14 @@ export const STATIC_INDEX = [
         icon: 'fa-bullhorn',
         link: '/pages/transparencia/editais',
         keywords: 'editais edital chamada pública chamadas públicas seleção processo seletivo concorrência transparência'
+    },
+    {
+        title: 'LGPD e Encarregado de Dados',
+        sub: 'Direitos do titular e canal do encarregado',
+        category: 'Documento',
+        icon: 'fa-user-shield',
+        link: '/pages/transparencia/lgpd',
+        keywords: 'lgpd encarregado dpo dados pessoais direitos do titular proteção de dados geovani santos privacidade'
     }
 ];
 
