@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/assets/img/ui/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/assets/img/ui/favicon.svg" />
+    <link rel="shortcut icon" href="/assets/img/ui/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/ui/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Fênix193" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Integridade e Denúncias · Fundação Fênix193</title>
+
+    <!-- SEO · Open Graph · Twitter -->
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://fenix193.org.br/pages/transparencia/integridade">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Fundação Fênix193">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="Integridade e Denúncias · Fundação Fênix193">
+    <meta property="og:description" content="Canal de denúncia da Fundação Fênix193, com opção de denúncia anônima, e informações sobre o código de conduta e a integridade institucional.">
+    <meta property="og:url" content="https://fenix193.org.br/pages/transparencia/integridade">
+    <meta property="og:image" content="https://fenix193.org.br/assets/img/logos/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Fundação Fênix193 — apoio ao Corpo de Bombeiros Militar de Sergipe">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Integridade e Denúncias · Fundação Fênix193">
+    <meta name="twitter:description" content="Canal de denúncia da Fundação Fênix193, com opção de denúncia anônima, e informações sobre o código de conduta e a integridade institucional.">
+    <meta name="twitter:image" content="https://fenix193.org.br/assets/img/logos/og-image.jpg">
+    <meta name="description"
+        content="Canal de denúncia da Fundação Fênix193, com opção de denúncia anônima, e informações sobre o código de conduta e a integridade institucional.">
+    <!-- ===================== PERFORMANCE: PRECONNECT / PRELOAD ===================== -->
+
+    <!-- LCP desta página: fundo do .page-hero (banner interno) -->
+    <link rel="preload" as="image" href="/assets/img/hero/hero-integridade-m.webp" media="(max-width: 768px)" fetchpriority="high">
+    <link rel="preload" as="image" href="/assets/img/hero/hero-integridade.webp" media="(min-width: 769px)" fetchpriority="high">
+
+    <!-- Fontes do próprio site: as 3 mais usadas na primeira tela são carregadas já no início -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-v13-latin-regular.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-v13-latin-500.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/barlow-condensed-v13-latin-700.woff2" crossorigin>
+
+    <!-- ===================== CRITICAL CSS (inline) =====================
+         Header/nav + banner interno (.page-hero) — o suficiente para renderizar
+         a primeira dobra sem esperar o style.css/pages.css completos. -->
+    <style>
+        /* ── Fontes hospedadas no próprio site (Barlow e Barlow Condensed, subconjunto latin) ──
+           Substituem o Google Fonts: uma requisição externa a menos no caminho crítico. */
+        @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 300; font-display: swap;
+            src: url('/assets/fonts/barlow-v13-latin-300.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 400; font-display: swap;
+            src: url('/assets/fonts/barlow-v13-latin-regular.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 500; font-display: swap;
+            src: url('/assets/fonts/barlow-v13-latin-500.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow'; font-style: normal; font-weight: 600; font-display: swap;
+            src: url('/assets/fonts/barlow-v13-latin-600.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 600; font-display: swap;
+            src: url('/assets/fonts/barlow-condensed-v13-latin-600.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 700; font-display: swap;
+            src: url('/assets/fonts/barlow-condensed-v13-latin-700.woff2') format('woff2'); }
+        @font-face { font-family: 'Barlow Condensed'; font-style: normal; font-weight: 800; font-display: swap;
+            src: url('/assets/fonts/barlow-condensed-v13-latin-800.woff2') format('woff2'); }
+
+        :root {
+            --red: #E12217;
+            --red-dark: #872020;
+            --red-light: #ED4C43;
+            --fire: #F27613;
+            --amber: #F8BA25;
+            --navy: #313332;
+            --navy-mid: #404241;
+            --navy-light: #505251;
+            --white: #FFFFFF;
+            --off-white: #F4F3F0;
+            --gray-light: #E8E5DE;
+            --gray: #9CA3AF;
+            --text: #313332;
+            --text-muted: #636665;
+            --radius: 6px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, .08);
+            --shadow-md: 0 6px 24px rgba(0, 0, 0, .12);
+            --shadow-lg: 0 12px 48px rgba(0, 0, 0, .18);
+            --transition: 0.3s ease;
+            --font-display: 'Barlow Condensed', sans-serif;
+            --font-body: 'Barlow', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text);
+            line-height: 1.65;
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-display);
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            line-height: 1.15;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* HEADER */
+        #main-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: var(--off-white);
+            box-shadow: 0 2px 16px rgba(0, 0, 0, .3);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .logo-title {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--navy);
+            letter-spacing: .04em;
+        }
+
+        #menu {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #menu a {
+            font-size: .875rem;
+            font-weight: 500;
+            color: var(--navy);
+            padding: 8px 12px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .btn-cta-nav {
+            background: var(--red) !important;
+            color: var(--white) !important;
+            border-radius: var(--radius) !important;
+            padding: 8px 16px !important;
+            font-weight: 600 !important;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        #btn-mobile {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-bar {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--amber);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        #btn-mobile.open .hamburger-bar:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        #btn-mobile.open .hamburger-bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        #btn-mobile.open .hamburger-bar:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+
+        /* PAGE HERO (banner interno) */
+        .page-hero {
+            background:
+                linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%) center/cover no-repeat;
+            background-color: var(--navy);
+            padding: 56px 0 44px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(0deg, transparent, transparent 3px,
+                    rgba(0, 0, 0, .03) 3px, rgba(0, 0, 0, .03) 4px);
+            pointer-events: none;
+        }
+
+        .page-hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .page-hero h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: 14px;
+            text-shadow: 0 2px 16px rgba(0, 0, 0, .4);
+        }
+
+        .page-hero p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, .75);
+            max-width: 560px;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .page-hero-bar {
+            width: 52px;
+            height: 4px;
+            background: var(--red);
+            border-radius: 2px;
+            margin-bottom: 18px;
+        }
+
+        .page-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .5);
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .page-breadcrumb a {
+            color: var(--amber);
+            transition: var(--transition);
+        }
+
+        .page-breadcrumb a:hover {
+            color: var(--white);
+        }
+
+        .page-breadcrumb i {
+            font-size: .65rem;
+        }
+
+        .page-hero {
+            background:
+                linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+                url('/assets/img/hero/hero-integridade.webp') center/cover no-repeat;
+        }
+        @media (max-width: 768px) {
+            .page-hero {
+                background:
+                    linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+                    url('/assets/img/hero/hero-integridade-m.webp') center/cover no-repeat;
+            }
+        }
+
+    
+        /* Link "Avalie-nos no Google" (rodapé) e destaque na página Fale Conosco */
+        .footer-review-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 9px 16px;
+            border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 999px; color: #fff; font-size: .85rem;
+            font-weight: 600; text-decoration: none; transition: background .25s ease, border-color .25s ease, color .25s ease; }
+        .footer-review-link i { color: var(--amber, #F8BA25); transition: color .25s ease; }
+        .footer-review-link:hover, .footer-review-link:focus-visible { background: var(--amber, #F8BA25);
+            border-color: var(--amber, #F8BA25); color: #1f2120; }
+        .footer-review-link:hover i, .footer-review-link:focus-visible i { color: #1f2120; }
+        .contact-review-link { font-weight: 700; text-decoration: underline; color: inherit; }
+    </style>
+
+    <!-- Font Awesome 6.5.0 hospedado no próprio site; o arquivo de ícones sólidos é carregado já no início -->
+    <link rel="preload" as="font" type="font/woff2" href="/assets/vendor/fontawesome/webfonts/fa-solid-900.woff2" crossorigin>
+    <link rel="stylesheet" href="/assets/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/dropdown.css">
+    <link rel="stylesheet" href="/assets/css/pages.css">
+    <link rel="stylesheet" href="/assets/css/contato.css">
+    <link rel="stylesheet" href="/assets/css/acessibilidade.css">
+    <link rel="stylesheet" href="/assets/css/chatbot.css">
+    <link rel="stylesheet" href="/assets/css/back-to-top.css">
+    <link rel="stylesheet" href="/assets/css/header.css">
+    <!-- Trilha de navegação (schema.org) -->
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Início",
+      "item": "https://fenix193.org.br/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Transparência",
+      "item": "https://fenix193.org.br/pages/transparencia"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Integridade e Denúncias",
+      "item": "https://fenix193.org.br/pages/transparencia/integridade"
+    }
+  ]
+}
+    </script>
+</head>
+
+<body>
+    <!-- @layout:header -->
+<header id="main-header">
+    
+        <!-- ===== HEADER--TOP ===== -->
+        <div class="header--top">
+            <div class="container header-top-inner">
+    
+                <!-- Logo -->
+                <a href="/" class="logo-area" aria-label="Fundação Fênix193 - Início">
+                    <div class="logo-icon" aria-hidden="true">
+                        <img src="/assets/img/logos/ff193_transp-128.webp" alt="Logo Transparente" width="45" height="45">
+                    </div>
+                    <div class="logo-text">
+                        <span class="logo-title">FUNDAÇÃO DE APOIO AO CBMSE</span>
+                    </div>
+                    <div class="logo-icon" aria-hidden="true">
+                        <img src="/assets/img/logos/cbmse.webp" alt="Logo CBMSE" width="45" height="45">
+                    </div>
+                </a>
+    
+                <!-- Pesquisa (desktop) · a página de resultados é criada no Passo 7 -->
+                <form class="header-search header-search--top" role="search" action="/pesquisa" method="get">
+                    <input type="search" name="q" class="header-search-input" placeholder="Pesquisar no site…"
+                        aria-label="Pesquisar no site" autocomplete="off" spellcheck="false" minlength="2" required>
+                    <button type="submit" class="header-search-btn" aria-label="Pesquisar">
+                        <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                    </button>
+                </form>
+    
+                <!-- AkanniHUB + Redes sociais (desktop) -->
+                <div class="header-top-actions">
+                    <a href="/akannihub" class="header-hub-btn" aria-label="Acessar o AkanniHUB">
+                        <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+                        <span class="header-hub-label">AkanniHUB</span>
+                    </a>
+                    <!-- TODO: trocar "#" pelas URLs oficiais das redes da Fundação -->
+                    <ul class="header-social" role="list" aria-label="Redes sociais">
+                        <li><a href="https://www.instagram.com/fundacaofenix193/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                                    class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.facebook.com/fundacaofenix193" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i
+                                    class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                        <li><a href="https://wa.me/5579999940193" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+                                    class="fab fa-whatsapp" aria-hidden="true"></i></a></li>
+                        <li><a href="https://www.youtube.com/@FundacaoFenix193" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
+                                    class="fab fa-youtube" aria-hidden="true"></i></a></li>
+                    </ul>
+                </div>
+    
+                <!-- Hambúrguer (mobile) -->
+                <button id="btn-mobile" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
+            </div>
+        </div>
+    
+        <!-- ===== HEADER--MAIN ===== -->
+        <div class="header--main">
+            <div class="container">
+                <nav id="nav-menu" aria-label="Navegação principal">
+                    <ul id="menu" role="list">
+    
+                        <!-- Pesquisa (somente no menu mobile) -->
+                        <li class="menu-mobile-search">
+                            <form class="header-search header-search--menu" role="search" action="/pesquisa"
+                                method="get">
+                                <input type="search" name="q" class="header-search-input" placeholder="Pesquisar no site…"
+                                    aria-label="Pesquisar no site" autocomplete="off" spellcheck="false" minlength="2"
+                                    required>
+                                <button type="submit" class="header-search-btn" aria-label="Pesquisar">
+                                    <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                                </button>
+                            </form>
+                        </li>
+    
+                        <li><a href="/">Início</a></li>
+    
+                        <!-- DROPDOWN: Institucional -->
+                        <li class="has-dropdown">
+                            <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                                Institucional <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/pages/institucional/quem-somos">
+                                        Quem Somos
+                                    </a></li>
+                                <li><a href="/pages/institucional/nossa-historia">
+                                        Nossa História
+                                    </a></li>
+                                <li><a href="/pages/institucional/missao-valores">
+                                        Missão e Valores
+                                    </a></li>
+                                <li><a href="/pages/institucional/equipe">
+                                        Equipe
+                                    </a></li>
+                            <li><a href="/pages/institucional/instituidores">
+                                        Instituidores
+                                    </a></li>
+                            </ul>
+                        </li>
+    
+                        <!-- DROPDOWN: Atuação -->
+                        <li class="has-dropdown">
+                            <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                                Atuação <i class="fas fa-chevron-down dropdown-arrow"></i>
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a href="/pages/atuacao/projetos">
+                                        Projetos
+                                    </a></li>
+                                <li><a href="/pages/atuacao/capacitacao">
+                                        Capacitação
+                                    </a></li>
+                                <li><a href="/pages/atuacao/eventos">
+                                        Eventos
+                                    </a></li>
+                                <li><a href="/pages/atuacao/galeria">
+                                        Galeria
+                                    </a></li>
+                                <li><a href="/pages/atuacao/parcerias">
+                                        Parcerias
+                                    </a></li>
+                            </ul>
+                        </li>
+    
+                        <li class="has-dropdown">
+                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                            Transparência <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/pages/transparencia">
+                                    Visão Geral
+                                </a></li>
+                            <li><a href="/pages/transparencia/prestacao-de-contas">
+                                    Prestação de Contas
+                                </a></li>
+                            <li><a href="/pages/transparencia/documentos">
+                                    Documentos
+                                </a></li>
+                            <li><a href="/pages/transparencia/editais">
+                                    Editais
+                                </a></li>
+                            <li><a href="/pages/transparencia/integridade" aria-current="page">
+                                    Integridade e Denúncias
+                                </a></li>
+                            <li><a href="/pages/transparencia/lgpd">
+                                    LGPD
+                                </a></li>
+                        </ul>
+                    </li>
+                        <li><a href="/#stats">Impacto</a></li>
+                        <li><a href="/pages/noticias">Notícias</a></li>
+                        <li class="has-dropdown">
+                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                            Contato <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/pages/contato/fale-conosco">
+                                    Fale Conosco
+                                </a></li>
+                            <li><a href="/pages/contato/imprensa">
+                                    Imprensa
+                                </a></li>
+                        </ul>
+                    </li>
+                        <li class="has-dropdown">
+                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
+                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/pages/colabore">
+                                    Como Colaborar
+                                </a></li>
+                            <li><a href="/pages/colabore/doar">
+                                    Doar
+                                </a></li>
+                            <li><a href="/pages/colabore/seja-parceiro">
+                                    Seja Parceiro
+                                </a></li>
+                            <li><a href="/pages/colabore/seja-voluntario">
+                                    Seja Voluntário
+                                </a></li>
+                        </ul>
+                    </li>
+    
+                        <!-- AkanniHUB + Redes (somente no menu mobile) -->
+                        <li class="menu-mobile-extras">
+                            <a href="/akannihub" class="header-hub-btn" aria-label="Acessar o AkanniHUB">
+                                <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+                                <span class="header-hub-label">AkanniHUB</span>
+                            </a>
+                            <ul class="header-social" role="list" aria-label="Redes sociais">
+                                <li><a href="https://www.instagram.com/fundacaofenix193/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i
+                                            class="fab fa-instagram" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.facebook.com/fundacaofenix193" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i
+                                            class="fab fa-facebook-f" aria-hidden="true"></i></a></li>
+                                <li><a href="https://wa.me/5579999940193" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i
+                                            class="fab fa-whatsapp" aria-hidden="true"></i></a></li>
+                                <li><a href="https://www.youtube.com/@FundacaoFenix193" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i
+                                            class="fab fa-youtube" aria-hidden="true"></i></a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+<!-- @/layout:header -->
+
+    <main tabindex="-1" id="main-content">
+        <section class="page-hero page-hero--integridade" aria-label="Integridade e Denúncias">
+            <div class="container page-hero-content">
+                <nav class="page-breadcrumb" aria-label="Localização">
+                    <a href="/">Início</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <a href="/pages/transparencia">Transparência</a>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                    <span>Integridade e Denúncias</span>
+                </nav>
+                <div class="page-hero-bar"></div>
+                <h1>Integridade e Denúncias</h1>
+                <p>Um canal seguro para relatar condutas que contrariem a ética ou as normas da Fundação Fênix193.</p>
+            </div>
+        </section>
+
+        <div class="section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-label">Canal de Denúncia</span>
+                    <h2>Como funciona</h2>
+                    <div class="section-bar"></div>
+                </div>
+                <ol class="partner-steps">
+                    <li><strong>Relate o fato</strong>Preencha o formulário com o assunto e o relato. Você escolhe se quer ou não se identificar.</li>
+                    <li><strong>A equipe analisa</strong>A Equipe do Canal de Denúncia da Fundação recebe o relato e avalia o caso.</li>
+                    <li><strong>Guarde o protocolo</strong>Ao enviar, você recebe um número de protocolo. Use-o para complementar a denúncia depois, sem precisar se identificar.</li>
+                </ol>
+
+                <div class="legal-callout donate-block" role="note" style="max-width: 860px">
+                    <i class="fas fa-user-secret" aria-hidden="true"></i>
+                    <div><p><strong>Você pode denunciar de forma anônima.</strong> As denúncias são recebidas e acompanhadas pela <strong>Equipe do Canal de Denúncia da Fundação</strong>. Faça o relato de boa-fé: informações sabidamente falsas podem gerar responsabilização.</p></div>
+                </div>
+                <div class="legal-callout donate-block" role="note" style="max-width: 860px">
+                    <i class="fas fa-triangle-exclamation" aria-hidden="true"></i>
+                    <div><p><strong>Emergência?</strong> Este canal não é monitorado em tempo real. Em emergências, ligue <strong>193</strong> (Corpo de Bombeiros) ou <strong>199</strong> (Defesa Civil). Para dúvidas e sugestões, use o <a href="/pages/contato/fale-conosco">Fale Conosco</a>.</p></div>
+                </div>
+
+                <div class="partner-form-wrap" id="canal">
+                    <div class="denuncia-success" id="df-sucesso" tabindex="-1" role="status" hidden>
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        <h2>Denúncia enviada</h2>
+                        <p>Recebemos o seu relato. Guarde o número de protocolo abaixo: com ele você pode complementar a denúncia depois, sem precisar se identificar.</p>
+                        <p><code id="df-sucesso-protocolo"></code></p>
+                        <p>A Equipe do Canal de Denúncia da Fundação vai analisar o caso.</p>
+                        <a class="btn-outline" href="/pages/transparencia"><i class="fas fa-arrow-left" aria-hidden="true"></i> Voltar à Transparência</a>
+                    </div>
+                    <form id="denuncia-form" class="contact-form contact-form--page" action="https://formsubmit.co/denuncia@fenix193.org.br" method="POST" enctype="multipart/form-data" novalidate>
+                        <h2>Fazer uma denúncia</h2>
+                        <p class="form-instruction">Os campos marcados com <span style="color:var(--red)">*</span> são obrigatórios.</p>
+                        <input type="hidden" name="_subject" id="df-subject" value="[Site] Denúncia">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_next" id="df-next" value="https://fenix193.org.br/pages/transparencia/integridade?enviado=1">
+                        <input type="hidden" name="protocolo" id="df-protocolo" value="">
+                        <input type="text" name="_honey" id="df-honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+                        <fieldset class="check-fieldset">
+                            <legend>Como você quer fazer a denúncia? <span class="req">*</span></legend>
+                            <div class="check-grid">
+                                <label><input type="radio" name="identificacao" value="Anônima" id="df-id-anon" checked><span><strong>De forma anônima</strong><br><small>Não pedimos nome nem contato.</small></span></label>
+                                <label><input type="radio" name="identificacao" value="Identificada" id="df-id-ident"><span><strong>Quero me identificar</strong><br><small>Para a equipe poder falar com você.</small></span></label>
+                            </div>
+                        </fieldset>
+                        <div id="df-ident-campos" hidden>
+                            <div class="form-group"><label for="df-nome">Nome</label><input type="text" id="df-nome" name="nome" maxlength="100" autocomplete="name" disabled></div>
+                            <div class="form-row-2">
+                                <div class="form-group"><label for="df-email">E-mail</label><input type="email" id="df-email" name="email" maxlength="120" autocomplete="email" disabled></div>
+                                <div class="form-group"><label for="df-telefone">WhatsApp / Telefone</label><input type="tel" id="df-telefone" name="telefone" maxlength="20" autocomplete="tel" inputmode="tel" disabled></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="df-assunto">Assunto <span class="req">*</span></label>
+                            <select id="df-assunto" name="assunto" required>
+                                <option value="" disabled selected>Selecione o assunto</option><option>Fraude, corrupção ou desvio de recursos</option><option>Conflito de interesses</option><option>Assédio, discriminação ou violência</option><option>Descumprimento do estatuto ou de normas da Fundação</option><option>Uso indevido de bens, dados ou da marca da Fundação</option><option>Outro assunto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-relato">Relato <span class="req">*</span></label>
+                            <textarea id="df-relato" name="relato" rows="7" minlength="30" maxlength="5000" aria-describedby="df-contador df-relato-dica" placeholder="Conte o que aconteceu, com o máximo de detalhes que puder." required></textarea>
+                            <span class="form-hint" id="df-relato-dica">Mínimo de 30 caracteres. Quanto mais detalhes, mais fácil apurar.</span>
+                            <span class="char-counter" id="df-contador">0 / 5000</span>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="form-group"><label for="df-data">Quando aconteceu?</label><input type="text" id="df-data" name="data_do_fato" maxlength="80" placeholder="Data ou período aproximado"></div>
+                            <div class="form-group"><label for="df-local">Onde aconteceu?</label><input type="text" id="df-local" name="local_do_fato" maxlength="120" placeholder="Local, setor ou evento"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-envolvidos">Pessoas ou setores envolvidos</label>
+                            <textarea id="df-envolvidos" name="envolvidos" rows="3" maxlength="1500" placeholder="Quem participou ou presenciou, se você souber."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="df-anterior">Protocolo de uma denúncia anterior</label>
+                            <input type="text" id="df-anterior" name="protocolo_anterior" maxlength="40" placeholder="Só se estiver complementando uma denúncia (ex.: FF193-D-20261218-AB12)">
+                        </div>
+
+                        <fieldset class="check-fieldset">
+                            <legend>Anexos <small>(opcional)</small></legend>
+                            <div class="file-field"><label for="df-anexo1">Anexo 1 <small>(opcional)</small></label><input type="file" id="df-anexo1" name="anexo1" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt,.mp3,.m4a"></div><div class="file-field"><label for="df-anexo2">Anexo 2 <small>(opcional)</small></label><input type="file" id="df-anexo2" name="anexo2" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt,.mp3,.m4a"></div><div class="file-field"><label for="df-anexo3">Anexo 3 <small>(opcional)</small></label><input type="file" id="df-anexo3" name="anexo3" accept=".pdf,.jpg,.jpeg,.png,.webp,.doc,.docx,.xls,.xlsx,.txt,.mp3,.m4a"></div>
+                            <span class="form-hint">Até 3 arquivos, somando no máximo 8 MB. Aceitamos PDF, imagens, documentos do Word e Excel, texto e áudio. <strong>Atenção:</strong> fotos e documentos podem conter dados que identificam quem os criou (como autor, local e aparelho). Se quiser permanecer anônimo, remova esses dados antes de enviar.</span>
+                        </fieldset>
+
+                        <label class="check-row" for="df-consent"><input type="checkbox" id="df-consent" name="declaracao" value="Declarou boa-fé" required>
+                            <span>Declaro que as informações são verdadeiras, tanto quanto eu saiba, e que li a <a href="/pages/legal/politica-privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
+                        <p id="df-status" class="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+                        <button type="submit" class="btn-primary btn-submit" id="df-submit"><i class="fas fa-paper-plane" aria-hidden="true"></i> Enviar denúncia</button>
+                    </form>
+                </div>
+
+                <div class="section-header">
+                    <span class="section-label">Integridade</span>
+                    <h2>Código de Conduta</h2>
+                    <div class="section-bar"></div>
+                </div>
+                <div class="legal-callout donate-block" role="note" style="max-width: 860px">
+                    <i class="fas fa-hammer" aria-hidden="true"></i>
+                    <div><p><strong>Em desenvolvimento.</strong> O Código de Conduta da Fundação está sendo elaborado e será publicado nesta página assim que for concluído.</p></div>
+                </div>
+                <div class="about-cta">
+                    <a class="btn-outline" href="/pages/transparencia/lgpd"><i class="fas fa-user-shield" aria-hidden="true"></i> LGPD e proteção de dados</a>
+                    <a class="btn-outline" href="/pages/legal/politica-privacidade"><i class="fas fa-lock" aria-hidden="true"></i> Política de Privacidade</a>
+                    <a class="btn-outline" href="/pages/transparencia"><i class="fas fa-file-shield" aria-hidden="true"></i> Transparência</a>
+                </div>
+            </div>
+        </div>
+    <script>
+        (function () {
+            'use strict';
+            var PROT_RE = /^FF193-D-\d{8}-[A-Z0-9]{4}$/, ALLOWED = /\.(pdf|jpe?g|png|webp|docx?|xlsx?|txt|mp3|m4a)$/i;
+            var MAX_TOTAL = 8 * 1024 * 1024, COOLDOWN_MS = 30000, COOLDOWN_KEY = 'ff193_denuncia_last';
+            var form = document.getElementById('denuncia-form'); if (!form) return;
+            var $ = function (id) { return document.getElementById(id); };
+            var status = $('df-status'), success = $('df-sucesso'), submit = $('df-submit'), BTN = submit.innerHTML;
+
+            /* 1) Retorno do envio: ?enviado=PROTOCOLO */
+            var back = new URLSearchParams(location.search).get('enviado');
+            if (back && PROT_RE.test(back)) {
+                $('df-sucesso-protocolo').textContent = back; success.hidden = false; form.hidden = true;
+                try { history.replaceState(null, '', location.pathname + '#canal'); } catch (e) { }
+                success.focus();
+            }
+
+            /* 2) Anônima x identificada */
+            var identBox = $('df-ident-campos'), identInputs = ['df-nome', 'df-email', 'df-telefone'].map($);
+            function syncIdent() {
+                var on = $('df-id-ident').checked; identBox.hidden = !on;
+                identInputs.forEach(function (i) { i.disabled = !on; if (!on) i.value = ''; });
+            }
+            $('df-id-anon').addEventListener('change', syncIdent); $('df-id-ident').addEventListener('change', syncIdent); syncIdent();
+
+            /* 3) Contador do relato e protocolo */
+            var relato = $('df-relato'), cont = $('df-contador');
+            relato.addEventListener('input', function () { cont.textContent = relato.value.length + ' / ' + (Number(relato.getAttribute('maxlength')) || 5000); });
+            function newProtocol() { var d = new Date(); return 'FF193-D-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase(); }
+            function say(msg) { status.className = 'form-status error'; status.textContent = msg; status.hidden = false; status.focus(); }
+
+            /* 4) Envio: valida, prepara os campos do FormSubmit e deixa o navegador enviar (necessário para anexos) */
+            form.addEventListener('submit', function (e) {
+                if ($('df-honey').value !== '') { e.preventDefault(); return; }
+                if (!form.reportValidity()) { e.preventDefault(); return; }
+                if (relato.value.trim().length < 30) { e.preventDefault(); say('⚠ Descreva o relato com pelo menos 30 caracteres.'); return; }
+                var total = 0, bad = '';
+                ['df-anexo1', 'df-anexo2', 'df-anexo3'].forEach(function (id) {
+                    var f = $(id).files && $(id).files[0]; if (!f) return; total += f.size;
+                    if (!ALLOWED.test(f.name)) bad = 'O arquivo "' + f.name + '" não é de um tipo aceito.';
+                });
+                if (bad) { e.preventDefault(); say('⚠ ' + bad); return; }
+                if (total > MAX_TOTAL) { e.preventDefault(); say('⚠ Os anexos somam mais de 8 MB. Reduza ou remova algum arquivo.'); return; }
+                var wait = COOLDOWN_MS - (Date.now() - Number(sessionStorage.getItem(COOLDOWN_KEY) || 0));
+                if (wait > 0) { e.preventDefault(); say('⚠ Aguarde ' + Math.ceil(wait / 1000) + 's antes de enviar outra denúncia.'); return; }
+                var prot = newProtocol();
+                $('df-protocolo').value = prot;
+                $('df-subject').value = '[Denúncia] ' + $('df-assunto').value + ' — ' + prot;
+                $('df-next').value = location.origin + location.pathname + '?enviado=' + encodeURIComponent(prot);
+                try { sessionStorage.setItem(COOLDOWN_KEY, String(Date.now())); } catch (x) { }
+                submit.disabled = true; submit.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Enviando…';
+                status.hidden = true;
+            });
+        })();
+    </script>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <!-- @layout:footer -->
+<footer class="site-footer" role="contentinfo">
+        <div class="footer-top">
+            <div class="container footer-grid">
+                <!-- COLUNA 1 · Marca -->
+                <div class="footer-brand">
+                    <a href="/" class="footer-logo-area" aria-label="Fundação Fênix193 — Início">
+                        <img src="/assets/img/logos/ff193_transp-128.webp" alt="Logo Fênix193" width="36" height="36" loading="lazy">
+                        <img src="/assets/img/logos/cbmse.webp" alt="Logo CBMSE" width="36" height="36" loading="lazy">
+                    </a>
+                    <p class="footer-brand-name">FUNDAÇÃO DE APOIO AO CBMSE</p>
+                    <p class="footer-brand-tagline">Apoiando o Corpo de Bombeiros Militar de Sergipe e protegendo vidas
+                        desde nossa fundação.</p>
+                    <p class="footer-cnpj">CNPJ: 68.745.226/0001-55</p>
+                </div>
+
+                <!-- COLUNA 2 · Navegação -->
+                <div class="footer-nav-col">
+                    <h4 class="footer-col-title">Navegação</h4>
+                    <ul class="footer-nav-grid">
+                        <li><a href="/"><i class="fas fa-chevron-right" aria-hidden="true"></i> Início</a>
+                        </li>
+                        <li><a href="/pages/atuacao/galeria"><i class="fas fa-chevron-right" aria-hidden="true"></i> Galeria</a>
+                        </li>
+                        <li><a href="/pages/institucional/quem-somos"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Quem Somos</a></li>
+                        <li><a href="/pages/institucional/nossa-historia"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Nossa História</a></li>
+                        <li><a href="/pages/institucional/missao-valores"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Missão e Valores</a></li>
+                        <li><a href="/pages/institucional/equipe"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Equipe</a>
+                        </li>
+                        <li><a href="/pages/institucional/instituidores"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Instituidores</a>
+                        </li>
+                        <li><a href="/pages/transparencia"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Transparência</a></li>
+                        <li><a href="/pages/atuacao/projetos"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Projetos</a></li>
+                        <li><a href="/pages/atuacao/capacitacao"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Capacitação</a></li>
+                        <li><a href="/pages/atuacao/eventos"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Eventos</a>
+                        </li>
+                        <li><a href="/pages/atuacao/parcerias"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Parcerias</a></li>
+                        <li><a href="/pages/noticias"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Notícias</a></li>
+                        <li><a href="/pages/contato/fale-conosco"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Contato</a></li>
+                        <li><a href="/pages/contato/imprensa"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Imprensa</a></li>
+                        <li><a href="/pages/colabore"><i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                Colabore</a></li>
+                    </ul>
+                </div>
+
+                <!-- COLUNA 3 · Redes Sociais -->
+                <div class="footer-social-col">
+                    <h4 class="footer-col-title">Siga-nos</h4>
+                    <div class="footer-social-links">
+                        <a href="https://www.instagram.com/fundacaofenix193/" class="footer-social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.facebook.com/fundacaofenix193" class="footer-social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://wa.me/5579999940193" class="footer-social-btn" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@FundacaoFenix193" class="footer-social-btn" aria-label="YouTube">
+                            <i class="fab fa-youtube" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <a href="https://g.page/r/CSs-dW7-kpUVEBM/review" class="footer-review-link" target="_blank" rel="noopener noreferrer"
+                        aria-label="Avaliar a Fundação Fênix193 no Google (abre em nova aba)">
+                        <i class="fas fa-star" aria-hidden="true"></i> Avalie-nos no Google
+                    </a>
+                </div>
+
+                <!-- COLUNA 4 · Fale Conosco -->
+                <div class="footer-contact-col">
+                    <h4 class="footer-col-title">Fale Conosco</h4>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="fas fa-envelope" aria-hidden="true"></i>
+                            <a href="mailto:contato@fenix193.org.br">contato@fenix193.org.br</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone" aria-hidden="true"></i>
+                            <a href="tel:+5579999940193">+55 (79) 99994-0193</a>
+                        </li>
+                        <li>
+                            <i class="fas fa-location-dot" aria-hidden="true"></i>
+                            <a href="https://share.google/aknj98wt8Moh0ghdJ">R. Honor Gregório Santos, 44 - Grageru</a>
+                        </li>
+                    </ul>
+                    <!-- Acesso rápido de administração -->
+                    <div class="footer-admin-links">
+                        <a href="/akannihub" class="footer-admin-btn">
+                            <i class="fa-solid fa-user-lock" aria-hidden="true"></i> Acesso Restrito
+                        </a>
+                        <a href="mailto:suporte@fenix193.org.br?subject=Suporte%20t%C3%A9cnico%20-%20site" class="footer-admin-btn">
+                            <i class="fa-solid fa-headset" aria-hidden="true"></i> Suporte Técnico
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── SUB-FOOTER ── -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+
+                <!-- Esquerda: copyright + créditos -->
+                <p class="footer-copy">
+                    &copy; <span id="footer-year"></span> <strong>Fundação Fênix193</strong>. Todos os direitos
+                    reservados.
+                    &mdash; Desenvolvido com <i role="img" class="fa-solid fa-mug-hot" aria-label="café"
+                        style="color:var(--red)"></i>
+                    por
+                    <a href="https://eusougeovani.vercel.app" target="_blank" rel="noopener">GeoCODE Programmer</a>
+                </p>
+
+                <!-- Direita: links legais -->
+                <nav class="footer-legal-links" aria-label="Links legais">
+                    <a href="/pages/legal/politica-privacidade">Política de Privacidade</a>
+                    <span class="footer-legal-sep" aria-hidden="true">|</span>
+                    <a href="/pages/legal/termos-de-uso">Termos de Uso</a>
+                    <span class="footer-legal-sep" aria-hidden="true">|</span>
+                    <a href="/pages/legal/cookies">Cookies</a>
+                    <span class="footer-legal-sep" aria-hidden="true">|</span>
+                    <a href="/pages/legal/acessibilidade">Acessibilidade</a>
+                </nav>
+
+            </div>
+        </div>
+
+    </footer>
+<!-- @/layout:footer -->
+
+    <script>
+        document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+
+        window.addEventListener('scroll', () => {
+            document.getElementById('main-header').style.boxShadow =
+                window.scrollY > 40 ? '0 4px 24px rgba(0,0,0,.4)' : '0 2px 16px rgba(0,0,0,.3)';
+        }, { passive: true });
+
+        const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+        const btnMobile = document.getElementById('btn-mobile');
+        const menu = document.getElementById('menu');
+
+        btnMobile.addEventListener('click', () => {
+            const open = menu.classList.toggle('active');
+            btnMobile.classList.toggle('open', open);
+            btnMobile.setAttribute('aria-expanded', String(open));
+        });
+
+        document.querySelectorAll('.dropdown-trigger').forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                if (window.innerWidth > 768) return;
+                e.preventDefault();
+                const li = trigger.closest('.has-dropdown');
+                const isOpen = li.classList.contains('open');
+                document.querySelectorAll('.has-dropdown.open').forEach(el => {
+                    if (el !== li) {
+                        el.classList.remove('open');
+                        el.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+                    }
+                });
+                li.classList.toggle('open', !isOpen);
+                trigger.setAttribute('aria-expanded', String(!isOpen));
+            });
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.has-dropdown')) {
+                document.querySelectorAll('.has-dropdown.open').forEach(el => {
+                    el.classList.remove('open');
+                    el.querySelector('.dropdown-trigger').setAttribute('aria-expanded', 'false');
+                });
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.has-dropdown.open').forEach(el => el.classList.remove('open'));
+            }
+        });
+    </script>
+
+    <script defer src="/assets/js/acessibilidade.js"></script>
+    <script defer src="/assets/js/media-player.js"></script>
+    <script defer src="/assets/js/back-to-top.js"></script>
+
+    <!-- ===== CHATBOT FLUTUANTE ===== -->
+    <div class="chatbot-container">
+        <div class="chatbot-teaser" id="chatbotTeaser">
+            <button class="chatbot-teaser-dismiss" id="chatbotTeaserDismiss" aria-label="Dispensar">
+                <i class="fas fa-xmark"></i>
+            </button>
+            <p>👋 Precisa de ajuda? Posso te guiar pelo site!</p>
+        </div>
+        <button class="chatbot-toggle" id="chatbotToggle" aria-label="Abrir assistente virtual">
+            <span class="chatbot-toggle-face"><img src="/assets/img/logos/luminia.webp" alt="" width="38" height="38"></span>
+            <span class="chatbot-toggle-close"><i class="fas fa-xmark"></i></span>
+            <span class="chatbot-badge">1</span>
+        </button>
+        <div class="chatbot-box" id="chatbotBox">
+            <div class="chatbot-header">
+                <div class="chatbot-avatar">
+                    <img src="/assets/img/logos/luminia.webp" alt="LuminIA" width="44" height="44" loading="lazy">
+                </div>
+                <div class="chatbot-info">
+                    <h4>LuminIA</h4>
+                    <p class="chatbot-status">
+                        <span class="status-dot"></span>Online
+                    </p>
+                </div>
+                <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chatbot-body" id="chatbotBody">
+                <div class="chatbot-message bot-message">
+                    <div class="message-avatar">
+                        <img src="/assets/img/logos/luminia.webp" alt="Bot" width="36" height="36" loading="lazy">
+                    </div>
+                    <div class="message-content">
+                        <p>Olá! 👋 Sou a LuminIA, sua guia pelo site da Fundação Fênix193. Posso tirar dúvidas,
+                            ajudar a resolver problemas e te levar direto pra onde você precisa. Por onde
+                            começamos?</p>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-footer" id="chatbotFooter">
+                <div class="chatbot-options" id="chatbotOptions"></div>
+            </div>
+        </div>
+    </div>
+    <script type="module" defer src="/assets/js/chatbot.js"></script>
+</body>
+
+</html>

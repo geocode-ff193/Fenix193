@@ -3773,3 +3773,30 @@ a.tr-card:hover .tr-arrow { color: var(--red); transform: translateX(4px); }
 .dpo-card-mail { display: inline-block; margin-top: 4px; font-weight: 600; overflow-wrap: anywhere; }
 .legal-section ol { margin: 0 0 14px; padding-left: 1.3rem; }
 .legal-section ol li { margin-bottom: 8px; }
+
+/* ── Integridade e Denúncias ── */
+.page-hero--integridade {
+    background:
+        linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+        url('../img/hero/hero-integridade.webp') center/cover no-repeat;
+}
+
+@media (max-width: 768px) {
+    .page-hero--integridade {
+        background:
+            linear-gradient(135deg, rgba(49, 51, 50, .95) 0%, rgba(135, 32, 32, .75) 100%),
+            url('../img/hero/hero-integridade-m.webp') center/cover no-repeat;
+    }
+}
+
+.form-hint { display: block; margin: 4px 0 0; font-size: .85rem; line-height: 1.5; color: var(--text-muted); }
+.file-field { margin-bottom: 14px; }
+.file-field label { display: block; margin-bottom: 6px; font-weight: 600; color: var(--text); }
+.file-field input[type="file"] { width: 100%; padding: 12px; font-family: inherit; font-size: .92rem; color: var(--text); background: var(--white);
+    border: 1.5px dashed var(--gray-light); border-radius: 12px; }
+.denuncia-success { max-width: 760px; margin: 0 auto 40px; padding: 32px 28px; text-align: center; background: var(--white);
+    border: 1px solid rgba(0, 0, 0, .08); border-top: 5px solid var(--amber); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); }
+.denuncia-success > i { display: block; margin-bottom: 12px; font-size: 2.6rem; color: var(--amber); }
+.denuncia-success h2 { margin: 0 0 10px; color: var(--navy); }
+.denuncia-success p { margin: 0 0 12px; line-height: 1.7; color: var(--text-muted); }
+.denuncia-success code { display: inline-block; padding: 6px 14px; font-size: 1.15rem; font-weight: 700; color: var(--navy); background: var(--off-white); border-radius: 10px; }

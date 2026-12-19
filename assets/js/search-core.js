@@ -285,6 +285,14 @@ export const STATIC_INDEX = [
         icon: 'fa-user-shield',
         link: '/pages/transparencia/lgpd',
         keywords: 'lgpd encarregado dpo dados pessoais direitos do titular proteção de dados geovani santos privacidade'
+    },
+    {
+        title: 'Integridade e Denúncias',
+        sub: 'Canal de denúncia anônima e código de conduta',
+        category: 'Documento',
+        icon: 'fa-scale-balanced',
+        link: '/pages/transparencia/integridade',
+        keywords: 'integridade denúncia denuncia denunciar canal de denúncia anônima código de conduta ética compliance fraude assédio ouvidoria'
     }
 ];
 
