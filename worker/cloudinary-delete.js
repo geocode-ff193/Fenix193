@@ -10,14 +10,14 @@ async function sha1(texto) {
 const CLOUD = 'darq3foje';
 const PROJETO = 'fundacaofenix193';
 
-async function podeApagar(idToken, apiKey) {
+async function podeApagar(idToken, apiKey, origem) {
     const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${apiKey}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken })
+        method: 'POST', headers: { 'Content-Type': 'application/json', Referer: `${origem}/` }, body: JSON.stringify({ idToken })
     });
     const uid = (await r.json()).users?.[0]?.localId;
     if (!uid) return false;
     const a = await fetch(`https://firestore.googleapis.com/v1/projects/${PROJETO}/databases/(default)/documents/admins/${uid}`,
-        { headers: { Authorization: `Bearer ${idToken}` } });
+        { headers: { Authorization: `Bearer ${idToken}`, Referer: `${origem}/` } });
     if (!a.ok) return false;
     const campo = (await a.json()).fields?.graus;
     const graus = campo ? (campo.arrayValue.values || []).map(v => Number(v.integerValue)) : [1];
@@ -31,7 +31,7 @@ export async function apagarFotos(request, env) {
     try {
         const { ids } = await request.json();
         const token = (request.headers.get('authorization') || '').replace('Bearer ', '');
-        if (!token || !(await podeApagar(token, env.FIREBASE_API_KEY))) return resposta({ erro: 'Sem permissão' }, 403);
+        if (!token || !(await podeApagar(token, env.FIREBASE_API_KEY, env.SITE_ORIGIN))) return resposta({ erro: 'Sem permissão' }, 403);
         if (!Array.isArray(ids) || !ids.length || ids.length > 20 || !ids.every(i => typeof i === 'string' && i)) {
             return resposta({ erro: 'Lista de fotos inválida' }, 400);
         }
