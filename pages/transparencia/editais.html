@@ -618,6 +618,7 @@
                 </div>
             </div>
         </div>
+    <script src="/assets/js/documentos-firestore.js"></script>
     <script>
         /* Lista os editais (data/documentos.json, categoria "Editais") por ano, com filtro de abertos. */
         (function () {
@@ -667,7 +668,7 @@
                 });
                 filters.replaceChildren.apply(filters, chips); filters.hidden = false;
             }
-            fetch('/data/documentos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
+            window.carregarDocumentos().then(function (d) {
                 render((d.itens || []).filter(function (i) { return i && i.nome && i.categoria === 'Editais' && /^https:\/\//.test(String(i.link || '')); }));
             }).catch(function () { /* mantém o aviso padrão */ });
         })();
