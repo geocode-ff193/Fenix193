@@ -3962,8 +3962,7 @@
                                         </div>
                                         <ul class="galeria-queue" id="galeria-queue" aria-live="polite"></ul>
                                         <p class="form-hint"><i class="fas fa-circle-info"></i>
-                                            As fotos vão para o Cloudinary. Remover uma foto daqui só a tira do álbum;
-                                            o arquivo continua no Cloudinary.</p>
+                                            As fotos vão para o Cloudinary. Fotos removidas são apagadas ao salvar o álbum.</p>
                                     </div>
 
                                     <div class="galeria-fotos-head">
@@ -5837,6 +5836,18 @@
 
         window.addEventListener('beforeunload', e => { if (galEnviando > 0) { e.preventDefault(); e.returnValue = ''; } });
 
+        // ── Exclusão real dos arquivos (função /api/cloudinary-delete) ──
+        async function galApagarArquivos(ids) {
+            for (let i = 0; i < ids.length; i += 20) {
+                const r = await fetch('/api/cloudinary-delete', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${await auth.currentUser.getIdToken()}` },
+                    body: JSON.stringify({ ids: ids.slice(i, i + 20), firebaseKey: app.options.apiKey })
+                });
+                if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erro || `HTTP ${r.status}`);
+            }
+        }
+
         // ── Formulário (criar / editar) ──
         function galLimparForm() {
             galEl('form-galeria').reset();
@@ -5902,8 +5913,13 @@
             galEl('galeria-submit-label').textContent = 'Salvando…';
             try {
                 if (editId) {
+                    const mantidas = new Set(dados.fotos.map(f => f.id));
+                    const removidas = (galAlbuns[editId]?.fotos || []).map(f => f.id).filter(id => !mantidas.has(id));
                     await updateDoc(doc(db, 'galeria', editId), { ...dados, updatedAt: serverTimestamp() });
                     toast('Álbum atualizado!', 'success');
+                    // só apaga depois de salvar, para o álbum nunca apontar para foto inexistente
+                    if (removidas.length) await galApagarArquivos(removidas).catch(err =>
+                        toast('Álbum salvo, mas fotos removidas continuam no Cloudinary: ' + err.message, 'error'));
                 } else {
                     await addDoc(collection(db, 'galeria'), { ...dados, createdAt: serverTimestamp() });
                     toast(publicado ? 'Álbum publicado!' : 'Rascunho salvo!', 'success');
@@ -5990,16 +6006,18 @@
 
             if (btn.dataset.gal === 'excluir') {
                 confirmDelete(
-                    `Excluir o álbum "${a.titulo}"? As fotos deixam de aparecer no site, mas os arquivos continuam no Cloudinary (apague por lá se precisar remover de vez).`,
+                    `Excluir o álbum "${a.titulo}"? As fotos serão apagadas definitivamente do Cloudinary.`,
                     async () => {
                         try {
+                            // apaga os arquivos primeiro: se falhar, o álbum fica para tentar de novo
+                            await galApagarArquivos((a.fotos || []).map(f => f.id));
                             await deleteDoc(doc(db, 'galeria', id));
                             if (galEl('galeria-edit-id').value === id) galLimparForm();
                             toast('Álbum excluído.', 'success');
                             await loadGaleria();
                         } catch (err) {
                             console.error(err);
-                            toast('Erro ao excluir o álbum.', 'error');
+                            toast('Erro ao excluir o álbum: ' + err.message, 'error');
                         }
                     });
             }
