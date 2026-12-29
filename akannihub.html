@@ -3309,13 +3309,14 @@
 <div class="page-header"><div><h2 class="page-header-title">Transparência</h2>
 <p class="page-header-sub">Cadastre os documentos exibidos na página Transparência</p></div></div>
 <div class="form-list-grid">
-<div class="panel"><div class="panel-header"><span class="panel-title"><i class="fas fa-file-circle-plus"></i> Novo Documento</span></div>
+<div class="panel"><div class="panel-header"><span class="panel-title"><i class="fas fa-file-circle-plus"></i> <span id="transp-form-title">Novo Documento</span></span></div>
 <div class="panel-body"><form id="form-transp" class="form-grid">
 <div class="form-row"><label class="form-label" for="transp-nome">Nome do arquivo <span>*</span></label><input class="form-input" id="transp-nome" maxlength="200" required></div>
 <div class="form-row"><label class="form-label" for="transp-categoria">Categoria <span>*</span></label><select class="form-input" id="transp-categoria" required><option value="">Selecione…</option><option>Prestação de Contas</option><option>Relatórios Institucionais</option><option>Estatuto Social</option><option>Certidões</option><option>Contratos</option><option>Editais</option><option>Atas</option></select></div>
 <div class="form-row"><label class="form-label" for="transp-link">Link do arquivo <span>*</span></label><input class="form-input" id="transp-link" type="url" maxlength="500" placeholder="https://drive.google.com/…" required></div>
 <div class="form-row"><label class="form-label" for="transp-data">Data do documento <span>*</span></label><input class="form-input" id="transp-data" type="date" required></div>
 <button type="submit" class="btn btn-primary" id="btn-submit-transp"><i class="fas fa-plus"></i> Adicionar documento</button>
+<button type="button" class="btn btn-outline" id="btn-cancel-transp" style="display:none">Cancelar edição</button>
 </form></div></div>
 <div class="panel"><div class="panel-header"><span class="panel-title"><i class="fas fa-list"></i> Documentos publicados</span></div>
 <div class="panel-body" id="transp-list-wrap"></div></div>
@@ -4620,6 +4621,31 @@
         // ══════════════════════════════════════════════════════════════
         //  TRANSPARENCY  (coleção "transparency_docs", somente Grau 1)
         // ══════════════════════════════════════════════════════════════
+        let transpEditId = null;
+        const transpDocs = new Map();
+
+        // id = editar documento existente; sem id = voltar ao cadastro
+        function modoTransp(id) {
+            const t = id ? transpDocs.get(id) : null;
+            transpEditId = t ? id : null;
+            document.getElementById('form-transp').reset();
+            document.getElementById('transp-form-title').textContent = t ? 'Editar Documento' : 'Novo Documento';
+            document.getElementById('btn-submit-transp').innerHTML = t
+                ? '<i class="fas fa-floppy-disk"></i> Salvar alterações'
+                : '<i class="fas fa-plus"></i> Adicionar documento';
+            document.getElementById('btn-cancel-transp').style.display = t ? '' : 'none';
+            if (!t) return;
+            const set = (campo, v) => document.getElementById('transp-' + campo).value = v || '';
+            set('nome', t.nome); set('categoria', t.categoria); set('link', t.link);
+            const d = t.createdAt?.toDate?.();
+            const p = n => String(n).padStart(2, '0');
+            set('data', d ? `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}` : '');
+            document.getElementById('form-transp').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('transp-nome').focus({ preventScroll: true });
+        }
+        window.editTransp = id => { if (hasGrau(1)) modoTransp(id); };
+        document.getElementById('btn-cancel-transp').addEventListener('click', () => modoTransp(null));
+
         async function loadTransparency() {
             const wrap = document.getElementById('transp-list-wrap');
             const vazio = (icone, msg) => `<div class="empty-state"><i class="fas ${icone}"></i><p>${msg}</p></div>`;
@@ -4627,6 +4653,8 @@
                 const snap = await getDocs(query(collection(db, 'transparency_docs'), orderBy('createdAt', 'desc')));
                 document.getElementById('stat-transp').textContent = snap.size;
                 if (snap.empty) { wrap.innerHTML = vazio('fa-folder-open', 'Nenhum documento cadastrado.'); return; }
+                transpDocs.clear();
+                snap.docs.forEach(d => transpDocs.set(d.id, d.data()));
                 wrap.innerHTML = '<div class="news-admin-list">' + snap.docs.map(d => {
                     const t = d.data();
                     const link = /^https:\/\//i.test(t.link || '') ? t.link : '#';
@@ -4637,6 +4665,7 @@
                         </div>
                         <div style="display:flex;gap:6px;flex-shrink:0;">
                             <a class="btn btn-outline btn-sm" href="${escHtml(link)}" target="_blank" rel="noopener" title="Abrir"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <button class="btn btn-outline btn-sm" onclick="editTransp('${d.id}')" title="Editar" aria-label="Editar"><i class="fas fa-pen"></i></button>
                             <button class="btn btn-danger btn-sm" onclick="deleteTransp('${d.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
                         </div></div>`;
                 }).join('') + '</div>';
@@ -4659,9 +4688,12 @@
             try {
                 const [a, m, d] = data.split('-').map(Number);
                 // meio-dia local evita que o fuso mude o dia
-                await addDoc(collection(db, 'transparency_docs'), { nome, categoria, link, createdAt: new Date(a, m - 1, d, 12) });
-                e.target.reset();
-                toast('Documento adicionado.', 'success');
+                const dados = { nome, categoria, link, createdAt: new Date(a, m - 1, d, 12) };
+                const editando = transpEditId;
+                if (editando) await setDoc(doc(db, 'transparency_docs', editando), dados);
+                else await addDoc(collection(db, 'transparency_docs'), dados);
+                modoTransp(null);
+                toast(editando ? 'Documento atualizado.' : 'Documento adicionado.', 'success');
                 loadTransparency();
             } catch (err) { toast('Erro: ' + err.message, 'error'); }
             finally { btn.disabled = false; }
@@ -4672,6 +4704,7 @@
             confirmDelete('Excluir este documento da página Transparência?', async () => {
                 try {
                     await deleteDoc(doc(db, 'transparency_docs', id));
+                    if (transpEditId === id) modoTransp(null);
                     toast('Documento excluído.', 'success');
                     loadTransparency();
                 } catch (e) { toast('Erro: ' + e.message, 'error'); }
@@ -4728,6 +4761,7 @@
             const urlInput = document.getElementById(urlInputId);
             const progressWrap = document.getElementById(progressWrapId);
             const progressBar = document.getElementById(progressBarId);
+            if (!zone) return; // seção removida do painel
 
             zone.addEventListener('click', () => fileInput.click());
             zone.addEventListener('keydown', e => { if (e.key === 'Enter') fileInput.click(); });
