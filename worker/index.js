@@ -2,7 +2,7 @@
  * WORKER — Fundação Fênix193 (Cloudflare Workers)
  *
  * O site continua sendo servido como arquivos estáticos (assets). Este Worker só
- * entra em 3 rotas, definidas em "run_worker_first" no wrangler.jsonc:
+ * entra em 4 rotas, definidas em "run_worker_first" no wrangler.jsonc:
  *
  *   GET /api/feed?source=cbmse|defesacivil
  *       Lê o feed RSS do CBMSE / Defesa Civil e devolve JSON, com cache.
@@ -13,11 +13,16 @@
  *       e JSON-LD (NewsArticle) já preenchidos no HTML. Assim o Google e as prévias
  *       de WhatsApp/Facebook enxergam a notícia certa, sem depender de JavaScript.
  *
+ *   POST /api/cloudinary-delete
+ *       Apaga fotos da Galeria no Cloudinary (só admins com Grau 1 ou 6).
+ *
  *   GET /sitemap-noticias.xml
  *       Sitemap com as notícias publicadas no Firestore.
  *
  * Qualquer erro cai de volta para o comportamento estático (nunca derruba o site).
  */
+
+import { apagarFotos } from './cloudinary-delete.js';
 
 const FEEDS = {
   cbmse: 'https://cbm.se.gov.br/feed/',
@@ -29,6 +34,11 @@ const NEWS_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 
 export default {
   async fetch(request, env, ctx) {
+    // Única rota que aceita POST: precisa vir antes do filtro de GET/HEAD abaixo.
+    if (new URL(request.url).pathname === '/api/cloudinary-delete') {
+      return apagarFotos(request, env);
+    }
+
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return env.ASSETS.fetch(request);
     }
