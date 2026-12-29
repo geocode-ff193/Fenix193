@@ -3205,6 +3205,9 @@
                         <i class="fas fa-envelope"></i> Contatos
                         <span class="sidebar-badge" id="badge-contacts">0</span>
                     </a>
+                    <a class="sidebar-link" data-section="transparency" data-grau="1" tabindex="0">
+                        <i class="fas fa-folder-open"></i> Transparência
+                    </a>
                     <a class="sidebar-link" data-section="news" data-grau="2" tabindex="0">
                         <i class="fas fa-newspaper"></i> Notícias
                     </a>
@@ -3250,7 +3253,7 @@
                                 <div class="stat-card-label">Mensagens</div>
                             </div>
                         </div>
-                        <div class="stat-card" data-grau="3">
+                        <div class="stat-card" data-grau="1">
                             <div class="stat-card-icon navy"><i class="fas fa-folder-open"></i></div>
                             <div>
                                 <div class="stat-card-val" id="stat-transp">—</div>
@@ -3272,7 +3275,7 @@
                         <div class="panel-body" style="display:flex;gap:12px;flex-wrap:wrap;">
                             <button class="btn btn-primary" data-grau="4" onclick="navigate('contacts')"><i
                                     class="fas fa-envelope"></i> Ver Mensagens</button>
-                            <button class="btn btn-outline" data-grau="3" onclick="navigate('transparency')"><i
+                            <button class="btn btn-outline" data-grau="1" onclick="navigate('transparency')"><i
                                     class="fas fa-plus"></i> Novo Documento</button>
                             <button class="btn btn-outline" data-grau="2" onclick="navigate('news')"><i
                                     class="fas fa-plus"></i> Nova
@@ -3302,6 +3305,21 @@
                 </section>
 
                 <!-- ══ TRANSPARENCY ══ -->
+<section id="section-transparency" class="app-section">
+<div class="page-header"><div><h2 class="page-header-title">Transparência</h2>
+<p class="page-header-sub">Cadastre os documentos exibidos na página Transparência</p></div></div>
+<div class="form-list-grid">
+<div class="panel"><div class="panel-header"><span class="panel-title"><i class="fas fa-file-circle-plus"></i> Novo Documento</span></div>
+<div class="panel-body"><form id="form-transp" class="form-grid">
+<div class="form-row"><label class="form-label" for="transp-nome">Nome do arquivo <span>*</span></label><input class="form-input" id="transp-nome" maxlength="200" required></div>
+<div class="form-row"><label class="form-label" for="transp-categoria">Categoria <span>*</span></label><select class="form-input" id="transp-categoria" required><option value="">Selecione…</option><option>Prestação de Contas</option><option>Relatórios Institucionais</option><option>Estatuto Social</option><option>Certidões</option><option>Contratos</option><option>Editais</option><option>Atas</option></select></div>
+<div class="form-row"><label class="form-label" for="transp-link">Link do arquivo <span>*</span></label><input class="form-input" id="transp-link" type="url" maxlength="500" placeholder="https://drive.google.com/…" required></div>
+<div class="form-row"><label class="form-label" for="transp-data">Data do documento <span>*</span></label><input class="form-input" id="transp-data" type="date" required></div>
+<button type="submit" class="btn btn-primary" id="btn-submit-transp"><i class="fas fa-plus"></i> Adicionar documento</button>
+</form></div></div>
+<div class="panel"><div class="panel-header"><span class="panel-title"><i class="fas fa-list"></i> Documentos publicados</span></div>
+<div class="panel-body" id="transp-list-wrap"></div></div>
+</div></section>
 
                 <!-- ══ NEWS ══ -->
                 <section id="section-news" class="app-section">
@@ -4499,6 +4517,7 @@
         async function loadAllData() {
             const tasks = [];
             if (hasGrau(4)) tasks.push(loadContacts());
+            if (hasGrau(1)) tasks.push(loadTransparency());
             if (hasGrau(2)) tasks.push(loadNews());
             if (hasGrau(5)) tasks.push(loadEventos(), loadProjetos(), loadCapacitacao());
             if (hasGrau(6)) tasks.push(loadNumeros(), loadGaleria());
@@ -4599,7 +4618,66 @@
         };
 
         // ══════════════════════════════════════════════════════════════
-        //  TRANSPARENCY
+        //  TRANSPARENCY  (coleção "transparency_docs", somente Grau 1)
+        // ══════════════════════════════════════════════════════════════
+        async function loadTransparency() {
+            const wrap = document.getElementById('transp-list-wrap');
+            const vazio = (icone, msg) => `<div class="empty-state"><i class="fas ${icone}"></i><p>${msg}</p></div>`;
+            try {
+                const snap = await getDocs(query(collection(db, 'transparency_docs'), orderBy('createdAt', 'desc')));
+                document.getElementById('stat-transp').textContent = snap.size;
+                if (snap.empty) { wrap.innerHTML = vazio('fa-folder-open', 'Nenhum documento cadastrado.'); return; }
+                wrap.innerHTML = '<div class="news-admin-list">' + snap.docs.map(d => {
+                    const t = d.data();
+                    const link = /^https:\/\//i.test(t.link || '') ? t.link : '#';
+                    return `<div class="news-admin-item">
+                        <div class="news-admin-body">
+                            <div class="news-admin-title">${escHtml(t.nome)}</div>
+                            <div class="news-admin-meta"><span>${escHtml(t.categoria)}</span><span>${fmtDate(t.createdAt)}</span></div>
+                        </div>
+                        <div style="display:flex;gap:6px;flex-shrink:0;">
+                            <a class="btn btn-outline btn-sm" href="${escHtml(link)}" target="_blank" rel="noopener" title="Abrir"><i class="fas fa-arrow-up-right-from-square"></i></a>
+                            <button class="btn btn-danger btn-sm" onclick="deleteTransp('${d.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
+                        </div></div>`;
+                }).join('') + '</div>';
+            } catch (e) {
+                console.error(e);
+                wrap.innerHTML = vazio('fa-triangle-exclamation', 'Erro ao carregar.');
+            }
+        }
+
+        document.getElementById('form-transp').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (!hasGrau(1)) { toast('Somente o Grau 1 pode cadastrar documentos.', 'error'); return; }
+            const val = id => document.getElementById(id).value.trim();
+            const nome = val('transp-nome'), categoria = val('transp-categoria'), link = val('transp-link'), data = val('transp-data');
+            if (!nome || !categoria || !data || !/^https:\/\//i.test(link)) {
+                toast('Preencha todos os campos. O link deve começar com https://', 'error'); return;
+            }
+            const btn = document.getElementById('btn-submit-transp');
+            btn.disabled = true;
+            try {
+                const [a, m, d] = data.split('-').map(Number);
+                // meio-dia local evita que o fuso mude o dia
+                await addDoc(collection(db, 'transparency_docs'), { nome, categoria, link, createdAt: new Date(a, m - 1, d, 12) });
+                e.target.reset();
+                toast('Documento adicionado.', 'success');
+                loadTransparency();
+            } catch (err) { toast('Erro: ' + err.message, 'error'); }
+            finally { btn.disabled = false; }
+        });
+
+        window.deleteTransp = function (id) {
+            if (!hasGrau(1)) return;
+            confirmDelete('Excluir este documento da página Transparência?', async () => {
+                try {
+                    await deleteDoc(doc(db, 'transparency_docs', id));
+                    toast('Documento excluído.', 'success');
+                    loadTransparency();
+                } catch (e) { toast('Erro: ' + e.message, 'error'); }
+            });
+        };
+
         // ══════════════════════════════════════════════════════════════
         //  NEWS
         // ══════════════════════════════════════════════════════════════
