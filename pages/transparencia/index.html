@@ -540,25 +540,7 @@
                                 </a></li>
                         </ul>
                     </li>
-                        <li class="has-dropdown">
-                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
-                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="/pages/colabore">
-                                    Como Colaborar
-                                </a></li>
-                            <li><a href="/pages/colabore/doar">
-                                    Doar
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-parceiro">
-                                    Seja Parceiro
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-voluntario">
-                                    Seja Voluntário
-                                </a></li>
-                        </ul>
-                    </li>
+                        <li><a href="/pages/colabore">Colabore</a></li>
     
                         <!-- AkanniHUB + Redes (somente no menu mobile) -->
                         <li class="menu-mobile-extras">
@@ -623,7 +605,6 @@
                 </div>
             </div>
         </div>
-    <script src="/assets/js/documentos-firestore.js"></script>
     <script>
         /* Contagens por área e últimos documentos (data/documentos.json). Sem o arquivo, a página continua funcionando. */
         (function () {
@@ -636,7 +617,7 @@
             function icon(c) { var i = el('i', c); i.setAttribute('aria-hidden', 'true'); return i; }
             function fmt(d) { var x = /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? new Date(d + 'T12:00:00') : null; return x && !isNaN(x) ? x.toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' }) : ''; }
             function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
-            window.carregarDocumentos().then(function (d) {
+            fetch('/data/documentos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
                 var items = (d.itens || []).filter(function (i) { return i && i.nome && i.categoria && /^https:\/\//.test(String(i.link || '')); });
                 Object.keys(AREAS).forEach(function (k) {
                     var box = document.querySelector('[data-count="' + k + '"]'); if (!box) return;

@@ -544,7 +544,7 @@ class Chatbot {
             'Sua doação financia projetos e equipamentos que protegem vidas em Sergipe, com total transparência.',
             'Veja como doar por PIX ou transferência:',
         ]);
-        this.addLinkMessage('Abrir a página Como Doar', 'fas fa-hand-holding-heart', this._href('pages/colabore/doar'));
+        this.addLinkMessage('Abrir a página Como Doar', 'fas fa-hand-holding-heart', this._href('pages/colabore#doar'));
         setTimeout(() => this._contatoRapido(), 800);
     }
 
@@ -553,7 +553,7 @@ class Chatbot {
             '<strong>Voluntariado 🙌</strong>',
             'Você pode colaborar em eventos, ações comunitárias, comunicação e captação de recursos.',
         ]);
-        this.addLinkMessage('Fazer meu cadastro de voluntário', 'fas fa-people-carry-box', this._href('pages/colabore/seja-voluntario'));
+        this.addLinkMessage('Fazer meu cadastro de voluntário', 'fas fa-people-carry-box', this._href('pages/colabore#voluntario'));
         setTimeout(() => this._contatoRapido(), 800);
     }
 
@@ -562,7 +562,7 @@ class Chatbot {
             '<strong>Parceria Empresarial 🏢</strong>',
             'Empresas parceiras reforçam seu ESG e contribuem diretamente com a segurança pública sergipana.',
         ]);
-        this.addLinkMessage('Enviar proposta de parceria', 'fas fa-handshake', this._href('pages/colabore/seja-parceiro'));
+        this.addLinkMessage('Enviar proposta de parceria', 'fas fa-handshake', this._href('pages/colabore#parceiro'));
         setTimeout(() => this._contatoRapido(), 800);
     }
 

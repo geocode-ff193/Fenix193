@@ -235,7 +235,7 @@ export const STATIC_INDEX = [
         sub: 'PIX, QR Code e dados bancários',
         category: 'Página',
         icon: 'fa-hand-holding-heart',
-        link: '/pages/colabore/doar',
+        link: '/pages/colabore#doar',
         keywords: 'doar doação doacao pix qr code conta bancária contribuir ajudar colaborar transferência'
     },
     {
@@ -243,7 +243,7 @@ export const STATIC_INDEX = [
         sub: 'Envie a proposta da sua empresa',
         category: 'Página',
         icon: 'fa-handshake',
-        link: '/pages/colabore/seja-parceiro',
+        link: '/pages/colabore#parceiro',
         keywords: 'parceiro parceria empresa empresarial patrocínio apoiar marca proposta colaborar'
     },
     {
@@ -251,7 +251,7 @@ export const STATIC_INDEX = [
         sub: 'Cadastre-se para ajudar a Fundação',
         category: 'Página',
         icon: 'fa-hand-holding-heart',
-        link: '/pages/colabore/seja-voluntario',
+        link: '/pages/colabore#voluntario',
         keywords: 'voluntário voluntária voluntariado voluntarios ajudar trabalho voluntário cadastro tempo'
     },
     {

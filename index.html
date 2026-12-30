@@ -775,25 +775,7 @@
                                 </a></li>
                         </ul>
                     </li>
-                        <li class="has-dropdown">
-                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
-                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="/pages/colabore">
-                                    Como Colaborar
-                                </a></li>
-                            <li><a href="/pages/colabore/doar">
-                                    Doar
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-parceiro">
-                                    Seja Parceiro
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-voluntario">
-                                    Seja Voluntário
-                                </a></li>
-                        </ul>
-                    </li>
+                        <li><a href="/pages/colabore">Colabore</a></li>
     
                         <!-- AkanniHUB + Redes (somente no menu mobile) -->
                         <li class="menu-mobile-extras">
@@ -1045,22 +1027,23 @@
                         <p>Cada gesto fortalece quem protege vidas em Sergipe. Escolha a sua forma de ajudar:</p>
                     </div>
                     <div class="help-panel-actions">
-                        <a href="/pages/colabore/doar" class="help-action help-action--primary" data-doacao-modal>
+                        <a href="/pages/colabore#doar" class="help-action help-action--primary" data-colab="doar">
                             <span class="help-action-icon"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></span>
                             <span class="help-action-text"><strong>Fazer Doação</strong><small>Contribua com qualquer valor</small></span>
                             <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
                         </a>
-                        <a href="/pages/colabore/seja-parceiro" class="help-action">
+                        <a href="/pages/colabore#parceiro" class="help-action" data-colab="parceiro">
                             <span class="help-action-icon"><i class="fas fa-handshake" aria-hidden="true"></i></span>
                             <span class="help-action-text"><strong>Ser Parceiro</strong><small>Para empresas e instituições</small></span>
                             <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
                         </a>
-                        <a href="/pages/colabore/seja-voluntario" class="help-action">
+                        <a href="/pages/colabore#voluntario" class="help-action" data-colab="voluntario">
                             <span class="help-action-icon"><i class="fas fa-people-carry-box" aria-hidden="true"></i></span>
                             <span class="help-action-text"><strong>Ser Voluntário</strong><small>Doe seu tempo e talento</small></span>
                             <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
                         </a>
                     </div>
+                    <noscript><p class="help-noscript">Para colaborar, escreva para contato@fenix193.org.br ou chame no WhatsApp (79) 99994-0193.</p></noscript>
                 </div>
             </div>
         </section>
@@ -1192,7 +1175,7 @@
 
                 <div class="apoiadores-cta">
                     <p>Quer fazer parte deste grupo?</p>
-                    <a href="/pages/colabore/doar" class="btn-outline" data-doacao-modal>
+                    <a href="/pages/colabore#doar" class="btn-outline" data-colab="doar">
                         <i class="fas fa-handshake"></i> Torne-se um Doador
                     </a>
                 </div>
@@ -1565,24 +1548,7 @@
             startAuto();
         })();
     </script>
-    <!-- ===== JANELA "FAZER DOAÇÃO" · INÍCIO ===== -->
-    <div class="doacao-modal" id="doacao-modal" hidden>
-        <div class="doacao-backdrop" data-close></div>
-        <div class="doacao-dialog" role="dialog" aria-modal="true" aria-labelledby="doacao-title" tabindex="-1">
-            <button type="button" class="doacao-close" aria-label="Fechar janela de doação" data-close><i class="fas fa-xmark" aria-hidden="true"></i></button>
-            <h2 id="doacao-title"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Faça sua doação</h2>
-            <p class="doacao-lead">Sua doação fortalece o apoio ao Corpo de Bombeiros Militar de Sergipe e às ações de Proteção e Defesa Civil.</p>
-            <div id="doacao-content"><p class="doacao-loading">Carregando…</p></div>
-            <p id="doacao-status" class="doacao-status" role="status" aria-live="polite"></p>
-            <div class="doacao-actions">
-                <a class="btn-primary" href="/pages/atuacao/projetos"><i class="fas fa-clipboard-list" aria-hidden="true"></i> Ajude um projeto</a>
-                <a class="btn-outline" href="/pages/colabore/doar"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Ver todas as formas de doar</a>
-            </div>
-            <p class="doacao-safe"><i class="fas fa-shield-halved" aria-hidden="true"></i> Confira sempre o favorecido: <strong>Fundação Fênix193</strong> (CNPJ 68.745.226/0001-55).</p>
-        </div>
-    </div>
-    <script defer src="/assets/js/doacao-modal.js"></script>
-    <!-- ===== JANELA "FAZER DOAÇÃO" · FIM ===== -->
+    <script defer src="/assets/js/colabore-modal.js"></script>
     <script defer src="/assets/js/acessibilidade.js"></script>
     <script defer src="/assets/js/back-to-top.js"></script>
     <script defer src="/assets/js/media-player.js"></script>

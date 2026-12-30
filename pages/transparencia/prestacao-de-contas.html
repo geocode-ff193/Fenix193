@@ -546,25 +546,7 @@
                                 </a></li>
                         </ul>
                     </li>
-                        <li class="has-dropdown">
-                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
-                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="/pages/colabore">
-                                    Como Colaborar
-                                </a></li>
-                            <li><a href="/pages/colabore/doar">
-                                    Doar
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-parceiro">
-                                    Seja Parceiro
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-voluntario">
-                                    Seja Voluntário
-                                </a></li>
-                        </ul>
-                    </li>
+                        <li><a href="/pages/colabore">Colabore</a></li>
     
                         <!-- AkanniHUB + Redes (somente no menu mobile) -->
                         <li class="menu-mobile-extras">
@@ -617,7 +599,6 @@
                 </div>
             </div>
         </div>
-    <script src="/assets/js/documentos-firestore.js"></script>
     <script>
         /* Lista os documentos de Prestação de Contas (data/documentos.json) agrupados por ano. */
         (function () {
@@ -661,7 +642,7 @@
                     filters.replaceChildren.apply(filters, chips); filters.hidden = false;
                 }
             }
-            window.carregarDocumentos().then(function (d) {
+            fetch('/data/documentos.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
                 render((d.itens || []).filter(function (i) { return i && i.nome && CATS.indexOf(i.categoria) > -1 && /^https:\/\//.test(String(i.link || '')); }));
             }).catch(function () { /* mantém o aviso padrão */ });
         })();

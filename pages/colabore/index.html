@@ -540,25 +540,7 @@
                                 </a></li>
                         </ul>
                     </li>
-                        <li class="has-dropdown">
-                        <a class="dropdown-trigger" role="button" tabindex="0" aria-expanded="false">
-                            Colabore <i class="fas fa-chevron-down dropdown-arrow"></i>
-                        </a>
-                        <ul class="dropdown-menu">
-                            <li><a href="/pages/colabore" aria-current="page">
-                                    Como Colaborar
-                                </a></li>
-                            <li><a href="/pages/colabore/doar">
-                                    Doar
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-parceiro">
-                                    Seja Parceiro
-                                </a></li>
-                            <li><a href="/pages/colabore/seja-voluntario">
-                                    Seja Voluntário
-                                </a></li>
-                        </ul>
-                    </li>
+                        <li><a href="/pages/colabore" aria-current="page">Colabore</a></li>
     
                         <!-- AkanniHUB + Redes (somente no menu mobile) -->
                         <li class="menu-mobile-extras">
@@ -605,40 +587,30 @@
                     <h2>Como Ajudar</h2>
                     <div class="section-bar"></div>
                 </div>
-                <div class="grid-3 help-grid">
-                    <div class="help-card">
-                        <div class="help-icon"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></div>
-                        <h3>Doações</h3>
-                        <p>Contribua financeiramente com qualquer valor. Cada real faz a diferença no suporte aos bombeiros e nas ações sociais da Fundação.</p>
-                        <ul class="help-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> PIX com QR Code</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Transferência bancária</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Doação mensal ou empresarial</li>
-                        </ul>
-                        <a href="/pages/colabore/doar" class="btn-help">Fazer Doação</a>
+                <div class="help-panel">
+                    <div class="help-panel-intro">
+                        <span class="help-panel-badge"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i></span>
+                        <h3>Faça parte desta missão</h3>
+                        <p>Cada gesto fortalece quem protege vidas em Sergipe. Escolha a sua forma de ajudar:</p>
                     </div>
-                    <div class="help-card">
-                        <div class="help-icon"><i class="fas fa-handshake" aria-hidden="true"></i></div>
-                        <h3>Parcerias</h3>
-                        <p>Sua empresa pode fazer parte desta missão. Formalize uma parceria e contribua com recursos, equipamentos ou serviços.</p>
-                        <ul class="help-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Patrocínio de projetos</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Doação de equipamentos</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Apoio institucional</li>
-                        </ul>
-                        <a href="/pages/colabore/seja-parceiro" class="btn-help">Ser Parceiro</a>
+                    <div class="help-panel-actions">
+                        <a href="/pages/colabore#doar" class="help-action help-action--primary" data-colab="doar">
+                            <span class="help-action-icon"><i class="fas fa-hand-holding-dollar" aria-hidden="true"></i></span>
+                            <span class="help-action-text"><strong>Fazer Doação</strong><small>Contribua com qualquer valor</small></span>
+                            <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="/pages/colabore#parceiro" class="help-action" data-colab="parceiro">
+                            <span class="help-action-icon"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+                            <span class="help-action-text"><strong>Ser Parceiro</strong><small>Para empresas e instituições</small></span>
+                            <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="/pages/colabore#voluntario" class="help-action" data-colab="voluntario">
+                            <span class="help-action-icon"><i class="fas fa-people-carry-box" aria-hidden="true"></i></span>
+                            <span class="help-action-text"><strong>Ser Voluntário</strong><small>Doe seu tempo e talento</small></span>
+                            <i class="fas fa-arrow-right help-action-arrow" aria-hidden="true"></i>
+                        </a>
                     </div>
-                    <div class="help-card">
-                        <div class="help-icon"><i class="fas fa-people-carry-box" aria-hidden="true"></i></div>
-                        <h3>Voluntariado</h3>
-                        <p>Doe seu tempo e talento. Profissionais de diversas áreas podem contribuir com ações da Fundação e multiplicar o impacto social.</p>
-                        <ul class="help-list">
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Eventos e ações sociais</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Suporte administrativo</li>
-                            <li><i class="fas fa-check" aria-hidden="true"></i> Comunicação e redes sociais</li>
-                        </ul>
-                        <a href="/pages/colabore/seja-voluntario" class="btn-help">Ser Voluntário</a>
-                    </div>
+                    <noscript><p class="help-noscript">Para colaborar, escreva para contato@fenix193.org.br ou chame no WhatsApp (79) 99994-0193.</p></noscript>
                 </div>
             </div>
         </section>
@@ -860,6 +832,7 @@
         });
     </script>
 
+    <script defer src="/assets/js/colabore-modal.js"></script>
     <script defer src="/assets/js/acessibilidade.js"></script>
     <script defer src="/assets/js/media-player.js"></script>
     <script defer src="/assets/js/back-to-top.js"></script>
