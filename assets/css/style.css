@@ -2989,3 +2989,24 @@ body.doacao-open { overflow: hidden; }
 .colab-msg { margin: 0; font-size: .9rem; font-weight: 700; color: var(--red); }
 .colab-ok { margin: 6px 0 14px; padding: 18px; line-height: 1.6; text-align: center; background: var(--off-white); border-radius: 12px; }
 /* ===== FORMULÁRIOS NA JANELA · FIM ===== */
+
+/* ===== RODAPÉ · AJUSTES (INÍCIO) ===== */
+/* logos maiores */
+.site-footer .footer-logo-area { gap: 14px; }
+.site-footer .footer-logo-area img { width: 64px; height: 64px; }
+/* redes em uma linha e botão de avaliação sem quebra */
+.site-footer .footer-social-links { flex-wrap: nowrap; }
+.site-footer .footer-review-link { white-space: nowrap; }
+/* links da Navegação mais próximos; a sobra vai para as outras colunas */
+@media (min-width: 1025px) {
+    .site-footer .footer-grid { grid-template-columns: minmax(0, 1.2fr) 380px max-content minmax(0, 1.4fr); }
+    .site-footer .footer-nav-grid { column-gap: 14px; }
+}
+@media (min-width: 1025px) and (max-width: 1180px) {
+    .site-footer .footer-grid { grid-template-columns: minmax(0, 1fr) 340px max-content minmax(0, 1.2fr); gap: 22px; }
+    .site-footer .footer-nav-grid { column-gap: 8px; }
+}
+@media (max-width: 1024px) {
+    .site-footer .footer-social-links { flex-wrap: wrap; }
+}
+/* ===== RODAPÉ · AJUSTES (FIM) ===== */
